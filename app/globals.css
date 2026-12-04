@@ -1054,7 +1054,7 @@ blockquote,
 }
 .hero h1 {
   font-family: var(--font-name), var(--head);
-  font-size: clamp(70px, 8.6vw, 134px);
+  font-size: clamp(60px, 7.3vw, 114px);
   font-weight: 700;
   line-height: 0.94;
   letter-spacing: -0.045em;
@@ -1359,7 +1359,7 @@ footer .back-top {
     padding-block: 100px 20px;
   }
   .hero h1 {
-    font-size: clamp(60px, 17.5vw, 108px);
+    font-size: clamp(51px, 14.9vw, 92px);
   }
   .hero .designation {
     margin-top: 17px;
