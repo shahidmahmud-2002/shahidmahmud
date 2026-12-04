@@ -1053,12 +1053,13 @@ blockquote,
   letter-spacing: -0.035em;
 }
 .hero h1 {
-  font-size: clamp(92px, 9.8vw, 171px);
-  line-height: 0.83;
+  font-family: var(--font-name), var(--head);
+  font-size: clamp(70px, 8.6vw, 134px);
+  font-weight: 700;
+  line-height: 0.94;
   letter-spacing: -0.045em;
 }
-.hero h1 em {
-  font-weight: 400;
+.hero h1 .surname {
   color: #f5dfd1;
 }
 .hero h1 span {
@@ -1358,7 +1359,7 @@ footer .back-top {
     padding-block: 100px 20px;
   }
   .hero h1 {
-    font-size: clamp(80px, 21vw, 123px);
+    font-size: clamp(60px, 17.5vw, 108px);
   }
   .hero .designation {
     margin-top: 17px;
