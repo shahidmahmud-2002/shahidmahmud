@@ -56,7 +56,7 @@ export function Cases() {
 }
 export function Ventures() {
   return (
-    <section className="tint">
+    <section className="ventures-section">
       <div className="shell block split">
         <div>
           <Label>My ventures</Label>

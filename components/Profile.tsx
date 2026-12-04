@@ -1,4 +1,10 @@
-import { ArrowUpRight, Plus } from "lucide-react";
+import {
+  ArrowUpRight,
+  Plus,
+  AudioLines,
+  ScanSearch,
+  ChartNoAxesCombined,
+} from "lucide-react";
 import {
   about,
   journey,
@@ -8,6 +14,7 @@ import {
   industries,
   process as steps,
 } from "@/data/profile";
+import { site } from "@/config/site";
 import { Label, Meeting, Portrait } from "./UI";
 export function About() {
   return (
@@ -50,16 +57,21 @@ export function Expertise() {
       <Label>Expertise</Label>
       <h2>What I Specialize In</h2>
       <div className="columns">
-        {Object.entries(expertise).map(([name, items]) => (
-          <div key={name}>
-            <h3>{name}</h3>
-            <ul className="plain">
-              {items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        {Object.entries(expertise).map(([name, items], index) => {
+          const Icon =
+            [AudioLines, ScanSearch, ChartNoAxesCombined][index] || AudioLines;
+          return (
+            <div key={name}>
+              <Icon size={27} aria-hidden="true" />
+              <h3>{name}</h3>
+              <ul className="plain">
+                {items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </div>
     </section>
   );
@@ -91,6 +103,24 @@ export function Services() {
                   <li key={a}>{a}</li>
                 ))}
               </ul>
+              <a
+                className="service-inquiry"
+                href={
+                  site.links.whatsapp +
+                  "?text=" +
+                  encodeURIComponent(
+                    "Hi Shahid, I’d like to discuss " +
+                      s.title +
+                      " for my business.",
+                  )
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                data-event="whatsapp_click"
+              >
+                Discuss on WhatsApp{" "}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
             </details>
           ))}
         </div>
@@ -132,6 +162,7 @@ export function Work({ hasCases }: { hasCases: boolean }) {
               <br />
               Marketing Second.
             </h2>
+            <p>{site.hero[1]}</p>
             <p>
               Before I start working on marketing, I focus on understanding the
               business itself. A strong strategy requires clarity about the

@@ -90,8 +90,16 @@ export function Portrait({ about = false }: { about?: boolean }) {
     ? site.aboutPortrait || site.heroPortrait
     : site.heroPortrait;
   return (
-    <figure className={"portrait " + (about ? "portrait-about" : "")}>
-      <div className="portrait-image">
+    <figure
+      className={"portrait " + (about ? "portrait-about" : "cover-portrait")}
+    >
+      <div
+        className="portrait-image"
+        data-cutout={
+          (!about && photo.endsWith("/shahid-mahmud.webp")) || undefined
+        }
+      >
+        {!about && <div className="portrait-disc" aria-hidden="true" />}
         <Image
           fill
           src={photo || "/images/monogram.webp"}

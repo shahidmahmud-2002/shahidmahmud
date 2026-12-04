@@ -1,3 +1,4 @@
+import { PageMotion } from "@/components/PageMotion";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Stats } from "@/components/Stats";
@@ -36,6 +37,7 @@ export default function Home() {
         Skip to content
       </a>
       <Header />
+      <PageMotion />
       <main id="main">
         <Hero />
         <Stats />

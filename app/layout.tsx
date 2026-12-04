@@ -3,6 +3,22 @@ import localFont from "next/font/local";
 import { site } from "@/config/site";
 import { Analytics } from "@/components/Analytics";
 import "./globals.css";
+const editorial = localFont({
+  src: [
+    {
+      path: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
+  variable: "--font-editorial",
+  display: "swap",
+});
 const heading = localFont({
   src: "../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
   variable: "--font-head",
@@ -45,7 +61,12 @@ export const metadata: Metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={heading.variable + " " + body.variable}>
+    <html
+      lang="en"
+      className={[heading.variable, body.variable, editorial.variable].join(
+        " ",
+      )}
+    >
       <body>
         {children}
         <Analytics />

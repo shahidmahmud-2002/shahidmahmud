@@ -1,4 +1,4 @@
-import { Mail, MessageCircle, MapPin } from "lucide-react";
+import { Mail, MessageCircle, MapPin, ArrowUp } from "lucide-react";
 import { nav, site } from "@/config/site";
 import { enabled } from "@/lib/forms";
 import { Label, Meeting, Socials, Wordmark } from "./UI";
@@ -6,7 +6,7 @@ import { Form } from "./Forms";
 export function Newsletter() {
   return (
     site.features.newsletter && (
-      <section className="tint">
+      <section className="newsletter-section">
         <div className="shell block split">
           <div>
             <Label>Stay connected</Label>
@@ -102,6 +102,9 @@ export function Footer() {
             © {new Date().getUTCFullYear()} Shahid Mahmud. All rights reserved.
           </span>
           <a href="/privacy">Privacy Policy</a>
+          <a className="back-top" href="#home">
+            Back to top <ArrowUp size={15} />
+          </a>
         </div>
       </div>
     </footer>
