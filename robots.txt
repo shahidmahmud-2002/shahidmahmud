@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://shahidmahmud-2002.github.io/shahidmahmud/sitemap.xml
