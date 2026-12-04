@@ -1,6 +1,6 @@
 :HL["/shahidmahmud/_next/static/media/6c596dfcddeca1e9-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/shahidmahmud/_next/static/media/fedf4c9280b16369-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/shahidmahmud/_next/static/css/c9834aa0d9cffbda.css","style"]
+:HL["/shahidmahmud/_next/static/css/8d6c31e495e9bf84.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"privacy","h":96,"c":"$Q2"}]]
-0:{"b":"eUuuTW2tpXvrh3iFWIAGO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"GLxW_vuWDbfx1sbCYIzIE","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
