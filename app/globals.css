@@ -66,10 +66,10 @@ textarea {
   top: 0.5rem;
 }
 .mast {
-  border-bottom: 1px solid var(--line);
   position: sticky;
-  top: 0;
-  background: white;
+  top: 10px;
+  margin-top: 10px;
+  pointer-events: none;
   z-index: 30;
 }
 .bar,
@@ -87,7 +87,14 @@ textarea {
   align-items: center;
 }
 .bar {
-  height: 78px;
+  position: relative;
+  pointer-events: auto;
+  height: 70px;
+  padding-inline: clamp(20px, 2.2vw, 36px) 14px;
+  border: 1px solid #e8e8e6;
+  border-radius: 999px;
+  background: white;
+  box-shadow: 0 5px 18px rgb(20 20 24 / 9%), 0 1px 4px rgb(20 20 24 / 4%);
   justify-content: space-between;
   gap: 20px;
 }
@@ -114,6 +121,7 @@ h2 span,
   font-size: 13px;
   font-weight: 550;
 }
+.bar nav a:hover,
 .bar nav a[aria-current] {
   color: #bb1720;
 }
@@ -151,8 +159,9 @@ h2 span,
   transform: translateY(-2px);
 }
 .btn-small {
-  min-height: 41px;
-  padding: 0 16px;
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0 21px;
   font-size: 13px;
 }
 .btn:disabled {
@@ -825,10 +834,14 @@ footer .socials a {
     display: grid;
     height: auto;
     position: absolute;
-    inset: 64px 0 auto;
+    inset: calc(100% + 7px) 0 auto;
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
     background: #fff;
-    padding: 10px 6vw 20px;
-    border-bottom: 1px solid var(--line);
+    padding: 8px 23px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 8px 20px rgb(20 20 24 / 9%);
     gap: 0;
   }
   .bar nav a {
@@ -908,7 +921,10 @@ footer .socials a {
 }
 @media (max-width: 460px) {
   .bar {
-    gap: 5px;
+    width: calc(100% - 16px);
+    height: 56px;
+    padding-inline: 13px 6px;
+    gap: 4px;
   }
   .wordmark {
     font-size: 20px;
