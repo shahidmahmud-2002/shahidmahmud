@@ -1,3 +1,4 @@
+import { PageMotion } from "@/components/PageMotion";
 import Link from "next/link";
 import { site } from "@/config/site";
 import { Wordmark, Label } from "@/components/UI";
@@ -9,6 +10,7 @@ export const metadata = {
 export default function Privacy() {
   return (
     <main className="shell privacy">
+      <PageMotion />
       <Wordmark home="/" />
       <Label>Privacy</Label>
       <h1>Privacy Policy</h1>

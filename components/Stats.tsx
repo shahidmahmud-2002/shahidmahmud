@@ -5,7 +5,8 @@ export function Stats() {
   const ref = useRef<HTMLDListElement>(null);
   useEffect(() => {
     const root = ref.current;
-    if (!root || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    if (!root || preference.matches || !window.IntersectionObserver) return;
     let frame = 0;
     const observer = new IntersectionObserver((entries) => {
       if (!entries[0].isIntersecting) return;
@@ -23,7 +24,17 @@ export function Stats() {
       frame = requestAnimationFrame(tick);
     });
     observer.observe(root);
+    function finishOnReducedMotion() {
+      if (!preference.matches) return;
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      root?.querySelectorAll<HTMLElement>("[data-value]").forEach((el, i) => {
+        el.textContent = stats[i].value.toLocaleString("en-US");
+      });
+    }
+    preference.addEventListener("change", finishOnReducedMotion);
     return () => {
+      preference.removeEventListener("change", finishOnReducedMotion);
       observer.disconnect();
       cancelAnimationFrame(frame);
     };

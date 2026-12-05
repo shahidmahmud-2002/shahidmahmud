@@ -1,38 +1,83 @@
 "use client";
 import { useEffect } from "react";
 
-/** Content stays visible before hydration, during keyboard navigation, and with reduced motion. */
+const entrances = [
+  ".stats > div",
+  ".block .eyebrow",
+  ".block h2",
+  ".block p",
+  ".block h3",
+  ".portrait-about",
+  ".timeline li",
+  ".columns > div",
+  ".service",
+  ".step",
+  ".venture",
+  "blockquote",
+  ".markets li",
+  ".block > .tags li",
+  "main form",
+  ".block address",
+  ".block .socials",
+  ".block .btn",
+  ".block article",
+  "footer .footer-top > div",
+  ".footer-bottom",
+  ".privacy > *",
+].join(", ");
+
 export function PageMotion() {
   useEffect(() => {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const played = new WeakSet<Element>();
+    const running = new Set<Animation>();
     let observer: IntersectionObserver | undefined;
-    const setup = () => {
+
+    function stop() {
       observer?.disconnect();
-      if (preference.matches || !("IntersectionObserver" in window)) return;
+      for (const animation of running) animation.cancel();
+      running.clear();
+    }
+
+    function setup() {
+      stop();
+      if (preference.matches || !window.IntersectionObserver) return;
       observer = new IntersectionObserver((entries) => {
+        if (preference.matches) return;
+        const siblings = new Map<Element | null, number>();
         for (const { target, isIntersecting } of entries) {
-          if (!isIntersecting) continue;
-          target.animate(
-            [
-              { opacity: 0.72, transform: "translateY(15px)" },
-              { opacity: 1, transform: "translateY(0)" },
-            ],
-            { duration: 540, easing: "cubic-bezier(.2,.7,.2,1)" },
-          );
+          if (!isIntersecting || played.has(target)) continue;
           observer?.unobserve(target);
+          played.add(target);
+          const position = siblings.get(target.parentElement) || 0;
+          siblings.set(target.parentElement, position + 1);
+          const animation = target.animate(
+            [
+              { opacity: 0.72, translate: "0 10px" },
+              { opacity: 1, translate: "0 0" },
+            ],
+            {
+              duration: 420,
+              delay: Math.min(position, 3) * 45,
+              easing: "cubic-bezier(.2,.7,.2,1)",
+              fill: "backwards",
+            },
+          );
+          running.add(animation);
+          animation.onfinish = () => running.delete(animation);
         }
       });
-      document
-        .querySelectorAll(
-          ".block h2, .timeline li, .columns > div, .service, .step, .venture, blockquote, main form, footer .footer-top",
-        )
-        .forEach((el) => observer?.observe(el));
-    };
+      for (const el of document.querySelectorAll(entrances)) {
+        // Cards, forms and timeline entries move as a single reading unit.
+        if (!played.has(el) && !el.parentElement?.closest(entrances))
+          observer.observe(el);
+      }
+    }
     setup();
     preference.addEventListener("change", setup);
     return () => {
-      observer?.disconnect();
       preference.removeEventListener("change", setup);
+      stop();
     };
   }, []);
   return null;
