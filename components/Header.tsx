@@ -1,14 +1,16 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Meeting, Wordmark } from "./UI";
-import { nav } from "@/config/site";
-export function Header() {
+import { nav, navHref } from "@/config/site";
+export function Header({ fromServices = false }: { fromServices?: boolean }) {
   const [open, setOpen] = useState(false),
     [active, setActive] = useState("home");
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const update = () => {
+      if (fromServices) return;
       let current = "home";
       const visible = nav
         .map(([, id]) => document.getElementById(id))
@@ -30,7 +32,7 @@ export function Header() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", resize);
     };
-  }, []);
+  }, [fromServices]);
   return (
     <header
       className="mast"
@@ -46,7 +48,7 @@ export function Header() {
     >
       <div className="shell bar">
         <div onClick={() => setOpen(false)}>
-          <Wordmark />
+          <Wordmark home={navHref("home", fromServices)} />
         </div>
         <nav
           id="primary-nav"
@@ -54,14 +56,22 @@ export function Header() {
           aria-label="Main navigation"
         >
           {nav.map(([name, id]) => (
-            <a
+            <Link
               key={id}
-              aria-current={active === id ? "location" : undefined}
-              href={"#" + id}
+              aria-current={
+                fromServices
+                  ? id === "services"
+                    ? "page"
+                    : undefined
+                  : active === id
+                    ? "location"
+                    : undefined
+              }
+              href={navHref(id, fromServices)}
               onClick={() => setOpen(false)}
             >
               {name}
-            </a>
+            </Link>
           ))}
         </nav>
         <div
@@ -70,7 +80,10 @@ export function Header() {
             if ((e.target as HTMLElement).closest("a")) setOpen(false);
           }}
         >
-          <Meeting className="btn btn-small" />
+          <Meeting
+            className="btn btn-small"
+            contact={navHref("contact", fromServices)}
+          />
           <button
             ref={toggle}
             className="menu-toggle"

@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { Mail, MessageCircle, MapPin, ArrowUp } from "lucide-react";
-import { nav, site } from "@/config/site";
+import { nav, navHref, site } from "@/config/site";
 import { enabled } from "@/lib/forms";
 import { Label, Meeting, Socials, Wordmark } from "./UI";
 import { Form } from "./Forms";
@@ -62,13 +63,13 @@ export function Contact() {
     </section>
   );
 }
-export function Footer() {
+export function Footer({ fromServices = false }: { fromServices?: boolean }) {
   return (
     <footer>
       <div className="shell">
         <div className="footer-top">
           <div>
-            <Wordmark />
+            <Wordmark home={navHref("home", fromServices)} />
             <p>{site.role}</p>
             <p>
               Helping businesses approach marketing through strategy, research,
@@ -78,9 +79,9 @@ export function Footer() {
           <div>
             <nav aria-label="Footer">
               {nav.map(([n, id]) => (
-                <a key={id} href={"#" + id}>
+                <Link key={id} href={navHref(id, fromServices)}>
                   {n}
-                </a>
+                </Link>
               ))}
             </nav>
             <a href={site.links.email} data-event="email_click">
@@ -101,8 +102,11 @@ export function Footer() {
           <span>
             © {new Date().getUTCFullYear()} Shahid Mahmud. All rights reserved.
           </span>
-          <a href="/privacy">Privacy Policy</a>
-          <a className="back-top" href="#home">
+          <Link href="/privacy">Privacy Policy</Link>
+          <a
+            className="back-top"
+            href={fromServices ? "#services-top" : "#home"}
+          >
             Back to top <ArrowUp size={15} />
           </a>
         </div>

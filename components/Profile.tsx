@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ServiceDetails } from "./ServiceDetails";
 import {
   ArrowUpRight,
   Plus,
@@ -15,7 +17,7 @@ import {
   process as steps,
 } from "@/data/profile";
 import { site } from "@/config/site";
-import { Label, Meeting, Portrait } from "./UI";
+import { Label, Portrait } from "./UI";
 export function About() {
   return (
     <>
@@ -87,7 +89,9 @@ export function Services() {
             I help businesses approach marketing with greater clarity, better
             strategies, and a stronger focus on measurable results.
           </p>
-          <Meeting />
+          <Link className="btn service-page-link" href="/services">
+            Explore All Services <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
         </div>
         <div>
           {services.map((s, i) => (
@@ -97,30 +101,7 @@ export function Services() {
                 <h3>{s.title}</h3>
                 <Plus size={20} />
               </summary>
-              <p>{s.body}</p>
-              <ul className="tags">
-                {s.areas.map((a) => (
-                  <li key={a}>{a}</li>
-                ))}
-              </ul>
-              <a
-                className="service-inquiry"
-                href={
-                  site.links.whatsapp +
-                  "?text=" +
-                  encodeURIComponent(
-                    "Hi Shahid, I’d like to discuss " +
-                      s.title +
-                      " for my business.",
-                  )
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                data-event="whatsapp_click"
-              >
-                Discuss on WhatsApp{" "}
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+              <ServiceDetails service={s} />
             </details>
           ))}
         </div>

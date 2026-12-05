@@ -49,3 +49,8 @@ export const nav = [
   ["Insights", "insights"],
   ["Contact", "contact"],
 ] as const;
+
+export function navHref(id: string, fromServices: boolean) {
+  if (id === "services") return "/services";
+  return (fromServices ? "/" : "") + "#" + id;
+}

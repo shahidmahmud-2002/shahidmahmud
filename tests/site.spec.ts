@@ -26,15 +26,19 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920]) {
       .getByRole("navigation", { name: "Main navigation" })
       .getByRole("link", { name: "Services" })
       .click();
-    await expect(page).toHaveURL(/#services$/);
+    await expect(page).toHaveURL(/\/services\/?$/);
     const audit = page
-      .locator("summary")
+      .locator(".directory-grid article")
       .filter({ hasText: "Business & Marketing Audit" });
-    await audit.click();
     await expect(
-      page.getByText("Advertising Account Audit", { exact: true }),
+      audit.getByText("Advertising Account Audit", { exact: true }),
     ).toBeVisible();
-    await page.locator(".hero .btn").click();
+    await expect(
+      audit.getByRole("link", {
+        name: "Discuss Business & Marketing Audit on WhatsApp",
+      }),
+    ).toHaveAttribute("href", /wa\.me\/8801537608390\?text=/);
+    await page.locator(".bar .btn").click();
     await expect(page).toHaveURL(/#contact$/);
     await expect(page.locator("address a").first()).toHaveAttribute(
       "href",
@@ -75,7 +79,7 @@ test("Accessibility, SEO and publishing defaults", async ({
         .map((a) => a.textContent),
     );
   expect(broken).toEqual([]);
-  for (const url of ["/", "/privacy"]) {
+  for (const url of ["/", "/privacy", "/services"]) {
     await page.goto(url);
     const result = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])

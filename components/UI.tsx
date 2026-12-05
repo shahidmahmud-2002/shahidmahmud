@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, ArrowDownRight, Flag, Play, MapPin } from "lucide-react";
 import { site } from "@/config/site";
@@ -12,22 +13,28 @@ export function Label({ children }: { children: React.ReactNode }) {
 }
 export function Wordmark({ home = "#home" }: { home?: string }) {
   return (
-    <a className="wordmark" href={home} aria-label="Shahid Mahmud home">
+    <Link className="wordmark" href={home} aria-label="Shahid Mahmud home">
       Shahid Mahmud<span>.</span>
-    </a>
+    </Link>
   );
 }
-export function Meeting({ className = "btn" }: { className?: string }) {
+export function Meeting({
+  className = "btn",
+  contact = "#contact",
+}: {
+  className?: string;
+  contact?: string;
+}) {
   return (
-    <a
+    <Link
       className={className}
-      href={site.links.booking || "#contact"}
+      href={site.links.booking || contact}
       target={site.links.booking ? "_blank" : undefined}
       rel={site.links.booking ? "noopener noreferrer" : undefined}
       data-event="book_meeting"
     >
       Book a Meeting <ArrowUpRight size={17} aria-hidden="true" />
-    </a>
+    </Link>
   );
 }
 const socials = [
