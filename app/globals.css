@@ -1648,6 +1648,17 @@ footer .back-top {
   .bar .btn[data-event="book_meeting"] {
     animation: booking-halo .75s .3s;
   }
+  .bar .btn[data-event="book_meeting"]::before {
+    animation: recurring-meeting-glint 5s ease-out 5s infinite;
+  }
+  @keyframes recurring-meeting-glint {
+    from {
+      transform: translateX(-50%) skewX(-18deg);
+    }
+    12%, to {
+      transform: translateX(550%) skewX(-18deg);
+    }
+  }
   @keyframes booking-halo {
     from { box-shadow: 0 0 0 0 #e51e2660; }
     to { box-shadow: 0 0 0 8px #e51e2600; }
