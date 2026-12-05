@@ -1591,3 +1591,105 @@ footer .back-top {
     }
   }
 }
+
+.socials [data-brand="facebook"] {
+  --brand: #1877f2;
+}
+.socials [data-brand="linkedin"] {
+  --brand: #0a66c2;
+}
+.socials [data-brand="whatsapp"] {
+  --brand: #25d366;
+  --brand-ink: #102c1d;
+}
+.socials [data-brand="instagram"] {
+  --brand: #c13584;
+}
+.socials [data-brand="youtube"] {
+  --brand: #ff0000;
+}
+.socials [data-brand]:is(:hover, :focus-visible) {
+  color: var(--brand-ink, white);
+  background-color: var(--brand);
+  border-color: var(--brand);
+  text-decoration: none;
+}
+.socials [data-brand="instagram"]:is(:hover, :focus-visible) {
+  background-image: linear-gradient(35deg, #e76c32, #c13584 55%, #833ab4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .socials [data-brand] {
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s,
+      translate 0.2s;
+  }
+  .socials [data-brand]:is(:hover, :focus-visible) {
+    translate: 0 -2px;
+  }
+  .btn[data-event="book_meeting"] {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn[data-event="book_meeting"]::before {
+    content: "";
+    position: absolute;
+    inset: -50% auto -50% -40%;
+    width: 32%;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #fff5, transparent);
+    transform: skewX(-18deg);
+  }
+  .btn[data-event="book_meeting"]:is(:hover, :focus-visible)::before {
+    animation: meeting-glint 0.58s ease-out;
+  }
+  .bar .btn[data-event="book_meeting"] {
+    animation: booking-halo .75s .3s;
+  }
+  @keyframes booking-halo {
+    from { box-shadow: 0 0 0 0 #e51e2660; }
+    to { box-shadow: 0 0 0 8px #e51e2600; }
+  }
+  .timeline li[data-entered]::before {
+    animation: timeline-ring 0.85s ease-out;
+  }
+  .philosophy > svg[data-entered] {
+    animation: arrow-arrive 0.55s ease-out;
+  }
+  .philosophy > svg {
+    transition: translate 0.24s ease-out;
+  }
+  .philosophy:hover > svg {
+    translate: 4px -4px;
+  }
+  @keyframes meeting-glint {
+    from {
+      transform: translateX(0) skewX(-18deg);
+    }
+    to {
+      transform: translateX(475%) skewX(-18deg);
+    }
+  }
+  @keyframes timeline-ring {
+    from {
+      box-shadow:
+        0 0 0 2px var(--soft),
+        0 0 0 3px #e51e268c;
+    }
+    to {
+      box-shadow:
+        0 0 0 4px var(--soft),
+        0 0 0 13px #e51e2600;
+    }
+  }
+  @keyframes arrow-arrive {
+    from {
+      transform: translate(-7px, 7px);
+    }
+    to {
+      transform: translate(0, 0);
+    }
+  }
+}

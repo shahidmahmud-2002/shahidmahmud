@@ -1,12 +1,5 @@
 import Image from "next/image";
-import {
-  ArrowUpRight,
-  ArrowDownRight,
-  Flag,
-  Play,
-  Camera,
-  MapPin,
-} from "lucide-react";
+import { ArrowUpRight, ArrowDownRight, Flag, Play, MapPin } from "lucide-react";
 import { site } from "@/config/site";
 
 export function Label({ children }: { children: React.ReactNode }) {
@@ -39,42 +32,90 @@ export function Meeting({ className = "btn" }: { className?: string }) {
 }
 const socials = [
   [
+    "facebook",
     "Facebook Profile",
     site.links.facebookProfile,
     <b key="f" className="facebook">
       f
     </b>,
   ],
-  ["Facebook Page", site.links.facebookPage, <Flag key="p" size={16} />],
   [
+    "facebook",
+    "Facebook Page",
+    site.links.facebookPage,
+    <Flag key="p" size={16} />,
+  ],
+  [
+    "linkedin",
     "LinkedIn",
     site.links.linkedin,
     <b key="l" className="linkedin">
       in
     </b>,
   ],
-  ["YouTube", site.links.youtube, <Play key="y" size={16} />],
-  ["Instagram", site.links.instagram, <Camera key="i" size={17} />],
+  ["youtube", "YouTube", site.links.youtube, <Play key="y" size={16} />],
+  [
+    "instagram",
+    "Instagram",
+    site.links.instagram,
+    <svg
+      key="i"
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden="true"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.3" cy="6.8" r="1" fill="currentColor" stroke="none" />
+    </svg>,
+  ],
+  [
+    "whatsapp",
+    "WhatsApp",
+    site.links.whatsapp,
+    <svg key="w" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M3.3 20.8l1.3-4.5a9 9 0 1 1 3.5 3.5z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M8.3 7c-.5.3-.9.9-.9 1.6 0 2.9 4.6 7.8 7.8 7.8.9 0 1.7-.6 1.9-1.5.1-.3 0-.5-.3-.6l-2-1c-.3-.1-.5-.1-.7.2l-.7.9c-1.6-.7-3-2-3.9-3.7l.8-.9c.2-.2.2-.4.1-.7l-.9-2c-.2-.4-.8-.4-1.2-.1z"
+        fill="currentColor"
+      />
+    </svg>,
+  ],
 ] as const;
 export function Socials() {
   return (
     <div className="socials">
-      {socials.map(([label, url, icon]) =>
+      {socials.map(([brand, label, url, icon]) =>
         url ? (
           <a
             key={label}
+            data-brand={brand}
             href={url}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            data-event="social_click"
+            data-event={
+              brand === "whatsapp" ? "whatsapp_click" : "social_click"
+            }
           >
             {icon}
           </a>
         ) : (
           <span
             key={label}
+            data-brand={brand}
             role="img"
+            tabIndex={0}
             aria-label={label + " (link pending)"}
             title={label + " · Link pending"}
           >

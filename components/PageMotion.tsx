@@ -14,6 +14,7 @@ const entrances = [
   ".step",
   ".venture",
   "blockquote",
+  ".philosophy > svg",
   ".markets li",
   ".block > .tags li",
   "main form",
@@ -49,6 +50,9 @@ export function PageMotion() {
           if (!isIntersecting || played.has(target)) continue;
           observer?.unobserve(target);
           played.add(target);
+          if (target.matches(".timeline li, .philosophy > svg")) {
+            target.setAttribute("data-entered", "");
+          }
           const position = siblings.get(target.parentElement) || 0;
           siblings.set(target.parentElement, position + 1);
           const animation = target.animate(
