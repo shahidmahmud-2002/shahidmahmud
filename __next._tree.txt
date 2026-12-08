@@ -6,4 +6,4 @@
 :HL["/shahidmahmud/_next/static/media/46d978a299613541-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/shahidmahmud/_next/static/css/eb69d22b9df05bc7.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"xcRSXXksbcnkhfbAr8t8V","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"qXb5sfenPVsYotL6lchdc","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
