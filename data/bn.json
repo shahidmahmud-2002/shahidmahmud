@@ -291,6 +291,7 @@
   "Inquiry copied. Paste it into an email to Shahid.": "কপি হয়েছে। এবার লেখাটা মেইলে পেস্ট করে আমার ঠিকানায় পাঠিয়ে দিন।",
   "Use your device’s Copy command to copy the selected inquiry.": "লেখাটা সিলেক্ট করা আছে। আপনার ডিভাইসের Copy অপশনটা চাপুন।",
   "Continue with email": "ইমেইলে পাঠান",
+  "FormSubmit processes the details you enter and emails your inquiry to Shahid so he can reply.": "ফর্মে আপনি যা লিখবেন, FormSubmit সেটা আমাকে ইমেইলে পাঠাবে। সেই তথ্য দেখে আমি আপনার সঙ্গে যোগাযোগ করব।",
   "Your email draft": "আপনার ইমেইলের ড্রাফট",
   "Business inquiry": "বিজনেস নিয়ে কথা বলতে চাই",
   "Yes": "হ্যাঁ",

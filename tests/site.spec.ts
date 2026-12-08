@@ -57,7 +57,7 @@ test("Accessibility, SEO and publishing defaults", async ({
   );
   await expect(page.getByRole("button", { name: "Subscribe" })).toBeDisabled();
   await expect(
-    page.getByRole("button", { name: "Continue with email" }),
+    page.getByRole("button", { name: "Send Inquiry" }),
   ).toBeEnabled();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
@@ -184,12 +184,12 @@ test("Direct Bengali link and footer language picker", async ({ page }) => {
   await expect(page).toHaveURL(/#services-top$/);
 });
 
-test("Static inquiry form validates and prepares a complete email", async ({
+test("Static inquiry form validates and posts all fields to the email provider", async ({
   page,
 }) => {
   await page.goto("/#contact");
   const form = page.locator(".inquiry-form");
-  const submit = form.getByRole("button", { name: "Continue with email" });
+  const submit = form.getByRole("button", { name: "Send Inquiry" });
   await submit.click();
   await expect(form.locator('[name="name"]')).toBeFocused();
   const values = {
@@ -207,33 +207,35 @@ test("Static inquiry form validates and prepares a complete email", async ({
   await form.locator('[name="industry"]').selectOption("Education");
   await form.locator('[name="budget"]').selectOption("Not decided yet");
   await form.getByLabel("Meta Ads").check();
-  await form.locator('[name="consent"]').check();
-  await submit.click();
-  const link = form.locator('a[href^="mailto:"]');
-  const draft = new URL((await link.getAttribute("href"))!);
-  expect(draft.searchParams.get("body")).toContain(
-    "Phone number: +8801700000000",
-  );
-  expect(draft.searchParams.get("body")).toContain("Website: none");
-  expect(draft.searchParams.get("body")).toContain("Facebook page: আমার পেজ");
-  expect(draft.pathname).toBe("dm.shahidmahmud@gmail.com");
-  expect(draft.searchParams.get("body")).toContain("Help with C++ & ads");
-  expect(draft.searchParams.get("body")).toContain(
-    "Interested services: Meta Ads",
-  );
+  await form.getByLabel("Google Ads").check();
   const message = "বিজনেসের জন্য নতুন কাস্টমার চাই। ".repeat(40);
   await form.locator('[name="message"]').fill(message);
-  await expect(link).toHaveCount(0);
-  await submit.click();
-  expect(
-    new URL((await link.getAttribute("href"))!).searchParams.has("body"),
-  ).toBe(false);
-  await expect(form.getByLabel("Your email draft")).toHaveValue(
-    new RegExp(message.trim()),
+  await form.locator('[name="consent"]').check();
+  const endpoint = "https://formsubmit.co/dm.shahidmahmud@gmail.com";
+  await page.route(endpoint, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: "<p>Provider response</p>",
+    }),
   );
-  await expect(
-    form.getByRole("button", { name: "Copy inquiry" }),
-  ).toBeVisible();
+  const sent = page.waitForRequest(endpoint);
+  await submit.click();
+  const request = await sent;
+  expect(request.method()).toBe("POST");
+  const payload = new URLSearchParams(request.postData()!);
+  expect(Object.fromEntries(payload)).toMatchObject({
+    ...values,
+    phone: "+8801700000000",
+    services: "Meta Ads, Google Ads",
+    budget: "Not decided yet",
+    industry: "Education",
+    consent: "Yes",
+    message,
+    _subject: "Business inquiry",
+  });
+  expect(payload.has("companyFax")).toBe(false);
+  await expect(page).toHaveURL(endpoint);
 });
 
 test("Owner can reach the current inquiry inbox from the footer", async ({

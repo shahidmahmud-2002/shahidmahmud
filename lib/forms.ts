@@ -1,6 +1,5 @@
 import "server-only";
 import { isIP } from "node:net";
-import { backendUrl } from "@/config/inquiries";
 import { validateInquiry } from "@/lib/inquiry";
 import { site } from "@/config/site";
 
@@ -8,7 +7,7 @@ type Kind = "contact" | "newsletter";
 const emailPattern = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 const validEmail = (s: string) => s.length <= 254 && emailPattern.test(s);
 export function enabled(kind: Kind) {
-  if (kind === "contact") return !!backendUrl;
+  if (kind === "contact") return false;
   return (
     !!process.env.BREVO_API_KEY &&
     /^[1-9]\d*$/.test(process.env.BREVO_LIST_ID || "")
@@ -87,8 +86,7 @@ export async function submit(kind: Kind, req: Request) {
     const { errors } = validateInquiry(data);
     if (Object.keys(errors).length)
       return fail("Check the required fields and try again.", 422);
-    if (!backendUrl) return fail("This form is currently unavailable.", 503);
-    return Response.redirect(backendUrl + "/api/contact", 307);
+    return fail("This form is currently unavailable.", 503);
   }
   if (!enabled(kind)) return fail("This form is currently unavailable.", 503);
   if (!allowed(req, kind))

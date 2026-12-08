@@ -45,7 +45,7 @@ The browser tests expect the default, unconfigured environment. Build first. Ins
 
 ## Form and newsletter setup
 
-The contact form uses a Cloudflare Worker, D1 and a Cloudflare Access owner inbox. The Worker stores an inquiry before sending the owner a Brevo notification. See [Cloudflare setup](backend/README.md) for provisioning and verification. Set the public Worker origin in `NEXT_PUBLIC_INQUIRY_BACKEND` when building the website. The portfolio’s `/admin` link opens the protected inbox. Without a Worker origin, the form validates the same fields and prepares a draft addressed to the owner. The visitor sends it through their own email app. These emails do not create D1 submissions.
+The inquiry form posts directly to FormSubmit for email delivery to the address in `config/site.ts`. The owner must confirm the FormSubmit activation email on the first submission from the published site. The provider handles its verification and response page. The admin page links to the owner’s Gmail search. The Cloudflare Worker in `backend/` is disconnected.
 
 The newsletter continues to use the Next.js newsletter endpoint. Configure its server-side `BREVO_API_KEY` and numeric `BREVO_LIST_ID` before building a Node deployment. Each newsletter should include an unsubscribe link. On a static-only deployment this separate endpoint needs a server to accept subscriptions.
 
@@ -53,7 +53,7 @@ The newsletter continues to use the Next.js newsletter endpoint. Configure its s
 
 Set the desired public IDs in the environment file. Search Console reads `GOOGLE_SITE_VERIFICATION`. A valid GA4, GTM or Meta Pixel ID enables opt-in controls. Users can decline or reopen Privacy choices. Tags load only after opt-in. GTM takes precedence over direct GA4. If GTM manages a Meta tag, leave the direct pixel ID blank. Configure GTM to respect the recorded opt-in and avoid automatic form tracking or tags that collect visitor-entered data. Use Brevo for newsletter delivery and suppression management.
 
-The events are `book_meeting`, `whatsapp_click`, `email_click`, `contact_submit`, `newsletter_subscribe`, `case_study_view`, `social_click` and `outbound_content`. Meeting clicks measure CTA use, not completed bookings. Successful contact and newsletter responses generate the corresponding submission events. Verify events in the destination's debug tool after configuring IDs.
+The events are `book_meeting`, `whatsapp_click`, `email_click`, `contact_submit`, `newsletter_subscribe`, `case_study_view`, `social_click` and `outbound_content`. Meeting clicks measure CTA use, not completed bookings. The contact event measures a validated handoff to FormSubmit. The newsletter event follows a successful newsletter response. Verify events in the destination's debug tool after configuring IDs.
 
 ## Deployment
 
