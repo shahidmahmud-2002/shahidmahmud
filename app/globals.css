@@ -1160,15 +1160,28 @@ blockquote,
 .cover-portrait .portrait-image[data-cutout] img {
   mask: url("./art/portrait-mask.png") center bottom / contain no-repeat;
 }
-.cover-portrait .portrait-image:after {
+.cover-portrait .portrait-image[data-cutout] {
+  /* Fade the subject and its backdrop together into the live hero gradient. */
+  mask-image:
+    linear-gradient(
+      to bottom,
+      #000 57%,
+      #000f 62%,
+      #000d 72%,
+      #0006 83%,
+      #0001 93%,
+      transparent 98%
+    ),
+    linear-gradient(to right, transparent, #000 9% 93%, transparent);
+  mask-composite: intersect;
+}
+.cover-portrait .portrait-image[data-cutout]::after {
   content: "";
   position: absolute;
-  inset: 70% 0 0;
-  background: linear-gradient(transparent, #28191fbd);
-  mask-image: linear-gradient(to right, transparent, #000 18% 85%, transparent);
-}
-.cover-portrait .crop {
-  border-color: #b0a497;
+  inset: 61% 0 0;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  mask-image: linear-gradient(to bottom, transparent, #0009 42%, #000 78%);
 }
 .cover-portrait figcaption {
   color: #d8c9bd;

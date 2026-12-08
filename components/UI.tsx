@@ -167,8 +167,12 @@ export function Portrait({ about = false }: { about?: boolean }) {
           }
           preload={!about}
         />
-        <i className="crop tl" aria-hidden="true" />
-        <i className="crop br" aria-hidden="true" />
+        {about && (
+          <>
+            <i className="crop tl" aria-hidden="true" />
+            <i className="crop br" aria-hidden="true" />
+          </>
+        )}
       </div>
       <figcaption>
         <span>
