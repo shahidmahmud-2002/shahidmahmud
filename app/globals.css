@@ -151,7 +151,7 @@ h2 span,
   border-radius: 4px;
   padding: 0 23px;
   color: white;
-  background: #b7212d var(--button-wash) left center / 145% 100%;
+  background: #b7212d var(--button-wash) left center / 115% 100%;
   transition:
     background-position 0.28s ease,
     transform 0.2s;
@@ -955,17 +955,32 @@ footer .socials a {
   --soft: #eeeae3;
   --night: #191919;
   --coral: #ff655f;
-  --paper-wash: linear-gradient(90deg, #fffdf9, var(--paper) 46%, #f0e8de);
-  --sand-wash: linear-gradient(118deg, #f6f1e9, var(--soft) 55%, #e4d9cc);
-  --card-wash: linear-gradient(145deg, #fffefd 8%, #faf7f2 62%, #efe7dd);
-  --charcoal-wash: linear-gradient(115deg, #322c2a, #222020 50%, #161516);
+  --paper-wash: linear-gradient(90deg, #fffaf1 0%, #f9f1e5 55%, #ead5c2 100%);
+  --sand-wash: linear-gradient(112deg, #f7e7d7, #fff6e9 46%, #e4c6ad);
+  --card-wash: linear-gradient(132deg, #fffdfa 12%, #faf0e3 55%, #ecd1ba);
+  --charcoal-wash: linear-gradient(112deg, #492c2b, #1a1718 48%, #52282e);
   --ember-light: radial-gradient(
-    ellipse at 78% 52%,
-    #8b413c80,
-    transparent 57%
+    ellipse at 96% 9%,
+    #ff7b58 0%,
+    #bd4545 17%,
+    #83303d 34%,
+    transparent 69%
   );
-  --button-wash: linear-gradient(112deg, #ce3237, #b7212d 50%, #8e1c28);
-  --whatsapp-wash: linear-gradient(112deg, #16734c, #115d40 52%, #0b4431);
+  --cover-wash: linear-gradient(
+    116deg,
+    #141316 12%,
+    #2a1a20 46%,
+    #672831 79%,
+    #a33d3e
+  );
+  --button-wash: linear-gradient(
+    106deg,
+    #cf3935 0%,
+    #b32237 48%,
+    #741c37 82%,
+    #59172b
+  );
+  --whatsapp-wash: linear-gradient(106deg, #197647, #106343 48%, #073b32 86%);
   --display: var(--font-editorial), Georgia, serif;
 }
 body {
@@ -984,7 +999,7 @@ body {
   width: min(1160px, calc(100% - 40px));
   background: #232323 var(--charcoal-wash);
   color: #fff;
-  border-color: #464442;
+  border-color: #876159;
   box-shadow:
     inset 0 1px 0 #ffffff12,
     0 4px 18px #1113;
@@ -1012,9 +1027,7 @@ body {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background-image:
-    var(--ember-light),
-    linear-gradient(118deg, #302b29, #171617 43%, #251b1d 76%, #151415);
+  background-image: var(--ember-light), var(--cover-wash);
 }
 .cover:before {
   content: "";
@@ -1023,8 +1036,8 @@ body {
   z-index: -1;
   pointer-events: none;
   background-image:
-    linear-gradient(#f8c7a908 1px, transparent 1px),
-    linear-gradient(90deg, #f8c7a908 1px, transparent 1px);
+    linear-gradient(#f8c7a913 1px, transparent 1px),
+    linear-gradient(90deg, #f8c7a913 1px, transparent 1px);
   background-size: 70px 70px;
   mask-image: linear-gradient(90deg, transparent, #000 55%);
 }
@@ -1063,7 +1076,16 @@ blockquote,
   letter-spacing: -0.045em;
 }
 .hero h1 .surname {
-  color: #f5dfd1;
+  color: #ffd0ba;
+}
+@supports (background-clip: text) {
+  @media (forced-colors: none) {
+    .hero h1 .surname {
+      background-image: linear-gradient(100deg, #fff1df, #ffb397 50%, #ff796a);
+      background-clip: text;
+      color: transparent;
+    }
+  }
 }
 .hero h1 span {
   color: var(--coral);
@@ -1075,7 +1097,7 @@ blockquote,
   font-weight: 580;
 }
 .hero .intro p {
-  color: #c9c4be;
+  color: #e5d8d2;
   max-width: 51ch;
 }
 .hero .work-link {
@@ -1110,7 +1132,13 @@ blockquote,
   position: absolute;
   inset: 9% 7% 3%;
   border-radius: 50%;
-  background: linear-gradient(133deg, #ff7960 0%, #f04b3a 40%, #bd2933 80%);
+  background: linear-gradient(
+    143deg,
+    #ffa182 2%,
+    #ff6754 36%,
+    #bd3140 66%,
+    #752039 93%
+  );
 }
 .portrait-disc:before,
 .portrait-disc:after {
@@ -1136,7 +1164,8 @@ blockquote,
   content: "";
   position: absolute;
   inset: 70% 0 0;
-  background: linear-gradient(transparent, #241c1bf0);
+  background: linear-gradient(transparent, #28191fbd);
+  mask-image: linear-gradient(to right, transparent, #000 18% 85%, transparent);
 }
 .cover-portrait .crop {
   border-color: #b0a497;
@@ -1152,7 +1181,7 @@ blockquote,
 .stat-band {
   color: #f9f5ed;
   background: #232222 var(--charcoal-wash);
-  border-block-color: #49403b;
+  border-block-color: #826055;
 }
 .stats {
   padding-block: 25px;
@@ -1162,7 +1191,7 @@ blockquote,
   letter-spacing: -0.035em;
 }
 .stats dt {
-  color: #c9c1bb;
+  color: #eadbd4;
   font-size: 12px;
 }
 .stats > div {
@@ -1210,7 +1239,7 @@ blockquote,
 .columns > div {
   border: 0;
   border-inline-start: 1px solid #d2cbc1;
-  background: var(--card-wash) left center / 145% 100%;
+  background: var(--card-wash) left center / 112% 100%;
   padding: clamp(20px, 3vw, 42px);
 }
 .columns > div:first-child {
@@ -1254,7 +1283,7 @@ blockquote,
   padding-inline: 20px;
   width: fit-content;
   max-width: 100%;
-  background: #115d40 var(--whatsapp-wash) left center / 145% 100%;
+  background: #115d40 var(--whatsapp-wash) left center / 115% 100%;
   color: white;
 }
 .btn.service-inquiry:is(:hover, :focus-visible) {
@@ -1265,7 +1294,7 @@ blockquote,
 }
 .directory-heading {
   padding: clamp(116px, 11vw, 170px) 0 clamp(45px, 6vw, 85px);
-  background: var(--ember-light), var(--charcoal-wash);
+  background: var(--ember-light), var(--cover-wash);
   color: var(--paper);
 }
 .directory-heading .eyebrow {
@@ -1362,7 +1391,7 @@ blockquote,
 }
 .dark {
   background:
-    radial-gradient(ellipse at left top, #623734ab, transparent 60%),
+    radial-gradient(ellipse at top left, #78303b, transparent 65%),
     var(--charcoal-wash);
 }
 .step {
@@ -1398,7 +1427,7 @@ blockquote,
   font-size: clamp(40px, 4.5vw, 68px);
 }
 .newsletter-section {
-  background: var(--ember-light), var(--charcoal-wash);
+  background: var(--ember-light), var(--cover-wash);
   color: #fff;
 }
 .newsletter-section .block p:not(.eyebrow) {
@@ -1423,7 +1452,7 @@ select {
 }
 footer {
   background:
-    radial-gradient(ellipse at 10% 0, #482d3080, transparent 58%),
+    radial-gradient(ellipse at 10% 0, #6b2933, transparent 68%),
     var(--charcoal-wash);
   border-top: 4px solid #b22b2d;
 }
@@ -1827,7 +1856,7 @@ footer .back-top {
   padding: 3px;
   border: 1px solid #bcb2a7;
   border-radius: 99px;
-  background: #fffaf3;
+  background: #fffaf3 var(--card-wash);
   color: #302521;
 }
 .language-switch button {
@@ -1842,7 +1871,7 @@ footer .back-top {
     var(--body);
 }
 .language-switch button[aria-pressed="true"] {
-  background: #9b2430;
+  background: #9b2430 var(--button-wash);
   color: #fff;
 }
 .language-switch button:focus-visible {
