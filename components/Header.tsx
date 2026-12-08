@@ -1,10 +1,12 @@
 "use client";
+import { Text, LanguageSwitch, useLanguage } from "@/components/Language";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Meeting, Wordmark } from "./UI";
 import { nav, navHref } from "@/config/site";
 export function Header({ fromServices = false }: { fromServices?: boolean }) {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false),
     [active, setActive] = useState("home");
   const toggle = useRef<HTMLButtonElement>(null);
@@ -53,7 +55,7 @@ export function Header({ fromServices = false }: { fromServices?: boolean }) {
         <nav
           id="primary-nav"
           className={open ? "open" : ""}
-          aria-label="Main navigation"
+          aria-label={t("Main navigation")}
         >
           {nav.map(([name, id]) => (
             <Link
@@ -70,7 +72,7 @@ export function Header({ fromServices = false }: { fromServices?: boolean }) {
               href={navHref(id, fromServices)}
               onClick={() => setOpen(false)}
             >
-              {name}
+              <Text>{name}</Text>
             </Link>
           ))}
         </nav>
@@ -80,6 +82,7 @@ export function Header({ fromServices = false }: { fromServices?: boolean }) {
             if ((e.target as HTMLElement).closest("a")) setOpen(false);
           }}
         >
+          <LanguageSwitch />
           <Meeting
             className="btn btn-small"
             contact={navHref("contact", fromServices)}
@@ -90,7 +93,7 @@ export function Header({ fromServices = false }: { fromServices?: boolean }) {
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="primary-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={t(open ? "Close menu" : "Open menu")}
           >
             {open ? <X /> : <Menu />}
           </button>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { site } from "@/config/site";
 import { Analytics } from "@/components/Analytics";
+import { LanguageProvider } from "@/components/Language";
 import "./globals.css";
 const editorial = localFont({
   src: [
@@ -68,8 +69,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       )}
     >
       <body>
-        {children}
-        <Analytics />
+        <LanguageProvider>
+          {children}
+          <Analytics />
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 "use client";
+import { Text, useLanguage } from "@/components/Language";
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { services } from "@/data/profile";
@@ -10,6 +11,7 @@ export function Form({
   kind: "contact" | "newsletter";
   enabled: boolean;
 }) {
+  const { t } = useLanguage();
   const newsletter = kind === "newsletter",
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState("");
@@ -51,22 +53,22 @@ export function Form({
     <form
       onSubmit={send}
       className={newsletter ? "newsletter-form" : "contact-form"}
-      aria-label={newsletter ? "Newsletter subscription" : "Contact form"}
+      aria-label={t(newsletter ? "Newsletter subscription" : "Contact form")}
     >
       <div className="trap" aria-hidden="true">
         <label>
-          Leave this blank
+          <Text>Leave this blank</Text>
           <input name="companyFax" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
       {!newsletter && (
         <label>
-          Full Name
+          <Text>Full Name</Text>
           <input required name="name" autoComplete="name" maxLength={100} />
         </label>
       )}
       <label>
-        {newsletter ? "Your email address" : "Email Address"}
+        {t(newsletter ? "Your email address" : "Email Address")}
         <input
           type="email"
           autoComplete="email"
@@ -79,7 +81,7 @@ export function Form({
       {!newsletter && (
         <>
           <label>
-            Business Name
+            <Text>Business Name</Text>
             <input
               required
               name="business"
@@ -88,7 +90,10 @@ export function Form({
             />
           </label>
           <label>
-            Website or Facebook Page URL <em>(optional)</em>
+            <Text>Website or Facebook Page URL</Text>{" "}
+            <em>
+              <Text>(optional)</Text>
+            </em>
             <input
               name="website"
               type="url"
@@ -97,44 +102,50 @@ export function Form({
             />
           </label>
           <label className="wide">
-            Service of Interest
+            <Text>Service of Interest</Text>
             <select name="service" defaultValue="" required>
               <option value="" disabled>
-                Select a service
+                <Text>Select a service</Text>
               </option>
               {[...services.map((s) => s.title), "Other"].map((s) => (
-                <option key={s}>{s}</option>
+                <option key={s} value={s}>
+                  {t(s)}
+                </option>
               ))}
             </select>
           </label>
           <label className="wide">
-            Tell Me About Your Business Challenge
+            <Text>Tell Me About Your Business Challenge</Text>
             <textarea required name="challenge" rows={4} maxLength={3000} />
           </label>
         </>
       )}
       {newsletter && (
         <label className="check">
-          <input type="checkbox" required name="consent" />I agree to receive
-          marketing insights by email.
+          <input type="checkbox" required name="consent" />
+          <Text>I agree to receive marketing insights by email.</Text>
         </label>
       )}
       <button className="btn" disabled={!enabled || busy} type="submit">
-        {busy ? "Sending…" : newsletter ? "Subscribe" : "Send Message"}
+        {t(busy ? "Sending…" : newsletter ? "Subscribe" : "Send Message")}
         <ArrowUpRight size={16} />
       </button>
       <div className="wide form-status" aria-live="polite">
-        {message ||
-          (!enabled
-            ? newsletter
-              ? "Subscriptions are currently closed."
-              : "Please use WhatsApp or email while the form is offline."
-            : "")}
+        {t(
+          message ||
+            (!enabled
+              ? newsletter
+                ? "Subscriptions are currently closed."
+                : "Please use WhatsApp or email while the form is offline."
+              : ""),
+        )}
       </div>
       {newsletter && (
         <p className="fine">
-          Your email will only be used to send you updates you have subscribed
-          to. You can unsubscribe at any time.
+          <Text>
+            Your email will only be used to send you updates you have subscribed
+            to. You can unsubscribe at any time.
+          </Text>
         </p>
       )}
     </form>

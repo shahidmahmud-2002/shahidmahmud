@@ -1811,3 +1811,66 @@ footer .back-top {
     }
   }
 }
+
+@font-face {
+  font-family: "Noto Bengali";
+  src: url("../node_modules/@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-bengali-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FF, U+200C-200D, U+25CC;
+}
+.language-switch {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 100px;
+  padding: 4px 10px;
+  min-height: 32px;
+  font:
+    600 13px/1.4 "Noto Bengali",
+    var(--body);
+}
+.bar .language-switch {
+  margin-inline-end: 5px;
+  color: var(--paper);
+}
+.privacy-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+html:lang(bn) body {
+  --body: "Noto Bengali", var(--font-body), sans-serif;
+  --head: "Noto Bengali", var(--font-head), sans-serif;
+  --display: "Noto Bengali", var(--font-editorial), serif;
+}
+html:lang(bn) :is(h1, h2, h3, blockquote, .wordmark, .stats dd, .eyebrow) {
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+html:lang(bn) .hero h1 {
+  font-family: var(--head);
+}
+html:lang(bn) .stats dd {
+  white-space: normal;
+}
+@media (max-width: 460px) {
+  .bar .language-switch {
+    padding-inline: 6px;
+    margin: 0;
+  }
+  .bar .wordmark {
+    font-size: clamp(15px, 4vw, 19px);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 380px) {
+  .bar .btn-small {
+    white-space: nowrap;
+    padding-inline: 7px;
+  }
+  .bar .btn-small svg {
+    display: none;
+  }
+}

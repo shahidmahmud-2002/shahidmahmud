@@ -1,3 +1,5 @@
+"use client";
+import { Text, useLanguage } from "@/components/Language";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, ArrowDownRight, Flag, Play, MapPin } from "lucide-react";
@@ -12,9 +14,11 @@ export function Label({ children }: { children: React.ReactNode }) {
   );
 }
 export function Wordmark({ home = "#home" }: { home?: string }) {
+  const { t } = useLanguage();
   return (
-    <Link className="wordmark" href={home} aria-label="Shahid Mahmud home">
-      Shahid Mahmud<span>.</span>
+    <Link className="wordmark" href={home} aria-label={t("Shahid Mahmud home")}>
+      <Text>Shahid Mahmud</Text>
+      <span>.</span>
     </Link>
   );
 }
@@ -33,7 +37,7 @@ export function Meeting({
       rel={site.links.booking ? "noopener noreferrer" : undefined}
       data-event="book_meeting"
     >
-      Book a Meeting <ArrowUpRight size={17} aria-hidden="true" />
+      <Text>Book a Meeting</Text> <ArrowUpRight size={17} aria-hidden="true" />
     </Link>
   );
 }
@@ -100,6 +104,7 @@ const socials = [
   ],
 ] as const;
 export function Socials() {
+  const { t } = useLanguage();
   return (
     <div className="socials">
       {socials.map(([brand, label, url, icon]) =>
@@ -110,7 +115,7 @@ export function Socials() {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={label}
+            aria-label={t(label)}
             data-event={
               brand === "whatsapp" ? "whatsapp_click" : "social_click"
             }
@@ -123,8 +128,8 @@ export function Socials() {
             data-brand={brand}
             role="img"
             tabIndex={0}
-            aria-label={label + " (link pending)"}
-            title={label + " · Link pending"}
+            aria-label={t(label) + " (" + t("Link pending") + ")"}
+            title={t(label) + " · " + t("Link pending")}
           >
             {icon}
           </span>
@@ -134,6 +139,7 @@ export function Socials() {
   );
 }
 export function Portrait({ about = false }: { about?: boolean }) {
+  const { t } = useLanguage();
   const photo = about
     ? site.aboutPortrait || site.heroPortrait
     : site.heroPortrait;
@@ -151,7 +157,9 @@ export function Portrait({ about = false }: { about?: boolean }) {
         <Image
           fill
           src={photo || "/images/monogram.webp"}
-          alt={photo ? "Shahid Mahmud" : "Shahid Mahmud’s typographic monogram"}
+          alt={t(
+            photo ? "Shahid Mahmud" : "Shahid Mahmud’s typographic monogram",
+          )}
           sizes={
             about
               ? "(max-width: 760px) 94vw, 38vw"
@@ -164,7 +172,7 @@ export function Portrait({ about = false }: { about?: boolean }) {
       </div>
       <figcaption>
         <span>
-          <MapPin size={14} /> {site.location}
+          <MapPin size={14} /> <Text>{site.location}</Text>
         </span>
         <ArrowDownRight size={16} aria-hidden="true" />
       </figcaption>

@@ -1,7 +1,10 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { useLanguage } from "./Language";
 import { stats } from "@/data/profile";
 export function Stats() {
+  const { language, t } = useLanguage();
+  const locale = language === "bn" ? "bn-BD" : "en-US";
   const ref = useRef<HTMLDListElement>(null);
   useEffect(() => {
     const root = ref.current;
@@ -17,7 +20,7 @@ export function Stats() {
         root.querySelectorAll<HTMLElement>("[data-value]").forEach((el, i) => {
           el.textContent = Math.round(
             stats[i].value * (1 - (1 - t) ** 3),
-          ).toLocaleString("en-US");
+          ).toLocaleString(locale);
         });
         if (t < 1) frame = requestAnimationFrame(tick);
       };
@@ -29,7 +32,7 @@ export function Stats() {
       observer.disconnect();
       cancelAnimationFrame(frame);
       root?.querySelectorAll<HTMLElement>("[data-value]").forEach((el, i) => {
-        el.textContent = stats[i].value.toLocaleString("en-US");
+        el.textContent = stats[i].value.toLocaleString(locale);
       });
     }
     preference.addEventListener("change", finishOnReducedMotion);
@@ -38,23 +41,23 @@ export function Stats() {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [locale]);
   return (
     <div className="stat-band">
       <dl className="shell stats" ref={ref}>
         {stats.map((s) => (
-          <div key={s.label}>
-            <dt>{s.label}</dt>
+          <div key={t(s.label)}>
+            <dt>{t(s.label)}</dt>
             <dd>
               <span className="sr-only">
                 {s.prefix}
-                {s.value.toLocaleString("en-US")}
-                {s.suffix}
+                {s.value.toLocaleString(locale)}
+                {t(s.suffix)}
               </span>
               <span aria-hidden="true">
                 {s.prefix}
-                <span data-value>{s.value.toLocaleString("en-US")}</span>
-                {s.suffix}
+                <span data-value>{s.value.toLocaleString(locale)}</span>
+                {t(s.suffix)}
               </span>
             </dd>
           </div>

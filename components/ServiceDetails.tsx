@@ -1,3 +1,5 @@
+"use client";
+import { Text, useLanguage } from "@/components/Language";
 import { ArrowUpRight } from "lucide-react";
 import { services } from "@/data/profile";
 import { site } from "@/config/site";
@@ -7,14 +9,21 @@ export function ServiceDetails({
 }: {
   service: (typeof services)[number];
 }) {
+  const { language, t } = useLanguage();
   const message =
-    "Hi Shahid, I’d like to discuss " + service.title + " for my business.";
+    language === "bn"
+      ? "শাহিদ, আমার ব্যবসার জন্য " + t(service.title) + " নিয়ে কথা বলতে চাই।"
+      : "Hi Shahid, I’d like to discuss " + service.title + " for my business.";
   return (
     <>
-      <p>{service.body}</p>
+      <p>
+        <Text>{service.body}</Text>
+      </p>
       <ul className="tags">
         {service.areas.map((area) => (
-          <li key={area}>{area}</li>
+          <li key={area}>
+            <Text>{area}</Text>
+          </li>
         ))}
       </ul>
       <a
@@ -23,9 +32,14 @@ export function ServiceDetails({
         target="_blank"
         rel="noopener noreferrer"
         data-event="whatsapp_click"
-        aria-label={"Discuss " + service.title + " on WhatsApp"}
+        aria-label={
+          language === "bn"
+            ? t(service.title) + " নিয়ে হোয়াটসঅ্যাপে কথা বলুন"
+            : "Discuss " + service.title + " on WhatsApp"
+        }
       >
-        Discuss on WhatsApp <ArrowUpRight size={16} aria-hidden="true" />
+        <Text>Discuss on WhatsApp</Text>{" "}
+        <ArrowUpRight size={16} aria-hidden="true" />
       </a>
     </>
   );

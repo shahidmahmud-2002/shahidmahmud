@@ -1,3 +1,4 @@
+import { Text } from "@/components/Language";
 import localFont from "next/font/local";
 import { ArrowDownRight } from "lucide-react";
 import { site } from "@/config/site";
@@ -14,21 +15,29 @@ export function Hero() {
     <section className="cover" id="home">
       <div className="shell hero">
         <div className="hero-copy">
-          <Label>HELLO, I&apos;M</Label>
+          <Label>
+            <Text>HELLO, I&apos;M</Text>
+          </Label>
           <h1 className={nameFont.variable}>
-            Shahid
+            <Text>Shahid</Text>
             <br />
-            <span className="surname">Mahmud</span>
+            <span className="surname">
+              <Text>Mahmud</Text>
+            </span>
             <span>.</span>
           </h1>
-          <p className="designation">{site.role}</p>
+          <p className="designation">
+            <Text>{site.role}</Text>
+          </p>
           <div className="intro">
-            <p>{site.hero[0]}</p>
+            <p>
+              <Text>{site.hero[0]}</Text>
+            </p>
           </div>
           <div className="actions">
             <Meeting />
             <a href="#work" className="work-link">
-              Explore My Work <ArrowDownRight size={16} />
+              <Text>Explore My Work</Text> <ArrowDownRight size={16} />
             </a>
           </div>
           <Socials />

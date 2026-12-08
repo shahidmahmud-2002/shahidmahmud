@@ -1,3 +1,4 @@
+import { Text } from "@/components/Language";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Contact";
 import { Label } from "@/components/UI";
@@ -19,29 +20,36 @@ export default function ServicesPage() {
   return (
     <>
       <a className="skip" href="#services-top">
-        Skip to services
+        <Text>Skip to services</Text>
       </a>
       <Header fromServices />
       <PageMotion />
       <main id="services-top" className="service-directory">
         <div className="directory-heading">
           <div className="shell">
-            <Label>Services</Label>
+            <Label>
+              <Text>Services</Text>
+            </Label>
             <h1>
-              How I Can Help
+              <Text>How I Can Help</Text>
               <br />
-              Your Business<span>.</span>
+              <Text>Your Business</Text>
+              <span>.</span>
             </h1>
             <p>
-              Choose the support that fits your business, from managing
-              campaigns to working through a specific marketing challenge.
+              <Text>
+                Choose the support that fits your business, from managing
+                campaigns to working through a specific marketing challenge.
+              </Text>
             </p>
           </div>
         </div>
         <div className="shell directory-grid block">
           {services.map((service) => (
             <article key={service.title}>
-              <h2>{service.title}</h2>
+              <h2>
+                <Text>{service.title}</Text>
+              </h2>
               <ServiceDetails service={service} />
             </article>
           ))}

@@ -1,4 +1,5 @@
 "use client";
+import { Text, useLanguage } from "@/components/Language";
 import { useEffect, useSyncExternalStore } from "react";
 import {
   consent,
@@ -65,6 +66,7 @@ function getMode() {
   }
 }
 export function Analytics() {
+  const { t } = useLanguage();
   const mode = useSyncExternalStore(subscribe, getMode, () => "off");
   useEffect(() => {
     if (!Object.values(tracking).some(Boolean)) return;
@@ -98,14 +100,20 @@ export function Analytics() {
         else window.dispatchEvent(new Event(changeEvent));
       }}
     >
-      Privacy choices
+      <Text>Privacy choices</Text>
     </button>
   ) : (
-    <aside className="consent" aria-label="Tracking preferences">
-      <p>Allow optional analytics and advertising measurement?</p>
+    <aside className="consent" aria-label={t("Tracking preferences")}>
+      <p>
+        <Text>Allow optional analytics and advertising measurement?</Text>
+      </p>
       <div>
-        <button onClick={() => choose(false)}>Decline</button>
-        <button onClick={() => choose(true)}>Allow</button>
+        <button onClick={() => choose(false)}>
+          <Text>Decline</Text>
+        </button>
+        <button onClick={() => choose(true)}>
+          <Text>Allow</Text>
+        </button>
       </div>
     </aside>
   );

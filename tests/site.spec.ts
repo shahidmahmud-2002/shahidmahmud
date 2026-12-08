@@ -127,3 +127,34 @@ test("Validation and unavailable providers", async ({ request }) => {
     ).status(),
   ).toBe(403);
 });
+
+test("Language preference follows navigation and survives a reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "বাংলায় দেখুন" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "bn");
+  await expect(page.locator("#home h1")).toHaveText("শাহিদমাহমুদ.");
+  await expect(
+    page.getByLabel("কোন সেবাটি চান").locator("option").nth(1),
+  ).toHaveAttribute("value", "Performance Marketing");
+  await page.getByRole("link", { name: "সব সেবা দেখুন" }).click();
+  const inquiry = page.getByRole("link", {
+    name: "পারফরম্যান্স মার্কেটিং নিয়ে হোয়াটসঅ্যাপে কথা বলুন",
+  });
+  await expect(inquiry).toBeVisible();
+  expect(
+    new URL((await inquiry.getAttribute("href"))!).searchParams.get("text"),
+  ).toContain("পারফরম্যান্স মার্কেটিং");
+  await page.reload();
+  await expect(inquiry).toBeVisible();
+  await page.getByRole("link", { name: "গোপনীয়তা নীতি" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "গোপনীয়তা নীতি",
+  );
+  await page.getByRole("button", { name: "View in English" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Privacy Policy",
+  );
+});
