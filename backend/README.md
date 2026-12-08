@@ -11,6 +11,6 @@ The public Worker accepts inquiries at `POST /api/contact`. D1 keeps the submitt
 
 ## Delivery and local tests
 
-A unique submission ID prevents a repeat send of the same form from creating a second inquiry. A submission succeeds once D1 stores it. A scheduled Worker picks up pending notifications every five minutes, with backoff after failures. A Brevo acceptance timestamp means Brevo accepted the message for sending. Actual delivery and bounces are visible in the Brevo transactional logs.
+A unique submission ID prevents a repeat send of the same form from creating a second inquiry. A submission succeeds once D1 stores it, including when mail settings are missing. Saved notifications stay queued until a sender is configured. A scheduled Worker picks up pending notifications every five minutes, with backoff after failures. A Brevo acceptance timestamp means Brevo accepted the message for sending. Actual delivery and bounces are visible in the Brevo transactional logs.
 
 Run `npm run typecheck` and `npm test` here. The test runs the bundled Worker and a D1 migration in local Miniflare, uses locally signed Access tokens, and intercepts the email transport. It covers persistence, retries, duplicates and restricted inbox access without real credentials or sending mail. For interactive local development use `npx wrangler d1 migrations apply DB --local` and `npm run dev`. Store local-only settings in the ignored `.dev.vars` file.

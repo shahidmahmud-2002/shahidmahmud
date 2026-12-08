@@ -1,8 +1,15 @@
 import { labels, type Inquiry } from "../../lib/inquiry";
 import type { Entry, Env } from "./types";
 
+function mailConfigured(env: Env) {
+  return Boolean(
+    env.BREVO_API_KEY && env.BREVO_SENDER_EMAIL && env.OWNER_EMAIL,
+  );
+}
+
 // Claim before sending so a scheduled retry and the original request cannot both send.
 export async function notify(env: Env, id: string) {
+  if (!mailConfigured(env)) return;
   const now = Math.floor(Date.now() / 1000);
   const row = await env.DB.prepare(
     "UPDATE inquiries SET attempts=attempts+1, retry_at=? WHERE id=? AND notified_at IS NULL AND retry_at<=? RETURNING *",
@@ -67,6 +74,7 @@ export async function notify(env: Env, id: string) {
       .run();
 }
 export async function retryNotifications(env: Env) {
+  if (!mailConfigured(env)) return;
   const { results } = await env.DB.prepare(
     "SELECT id FROM inquiries WHERE notified_at IS NULL AND retry_at<=unixepoch() ORDER BY retry_at LIMIT 10",
   ).all<{ id: string }>();

@@ -57,7 +57,7 @@ test("Accessibility, SEO and publishing defaults", async ({
   );
   await expect(page.getByRole("button", { name: "Subscribe" })).toBeDisabled();
   await expect(
-    page.getByRole("button", { name: "Prepare email draft" }),
+    page.getByRole("button", { name: "Continue with email" }),
   ).toBeEnabled();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
@@ -188,13 +188,13 @@ test("Static inquiry form validates and prepares a complete email", async ({
 }) => {
   await page.goto("/#contact");
   const form = page.locator(".inquiry-form");
-  const submit = form.getByRole("button", { name: "Prepare email draft" });
+  const submit = form.getByRole("button", { name: "Continue with email" });
   await submit.click();
   await expect(form.locator('[name="name"]')).toBeFocused();
   const values = {
     name: "Test Visitor",
     business: "Demo & Co.",
-    phone: "+8801700000000",
+    phone: "+৮৮০১৭০০০০০০০০",
     email: "visitor@example.com",
     challenge: "Help with C++ & ads",
   };
@@ -208,6 +208,9 @@ test("Static inquiry form validates and prepares a complete email", async ({
   await submit.click();
   const link = form.locator('a[href^="mailto:"]');
   const draft = new URL((await link.getAttribute("href"))!);
+  expect(draft.searchParams.get("body")).toContain(
+    "Phone number: +8801700000000",
+  );
   expect(draft.pathname).toBe("dm.shahidmahmud@gmail.com");
   expect(draft.searchParams.get("body")).toContain("Help with C++ & ads");
   expect(draft.searchParams.get("body")).toContain(
@@ -226,4 +229,21 @@ test("Static inquiry form validates and prepares a complete email", async ({
   await expect(
     form.getByRole("button", { name: "Copy inquiry" }),
   ).toBeVisible();
+});
+
+test("Owner can reach the current inquiry inbox from the footer", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Admin login" }).click();
+  const target = new URL(
+    (await page
+      .getByRole("link", { name: "View inquiries in Gmail" })
+      .getAttribute("href"))!,
+  );
+  expect(target.hostname).toBe("mail.google.com");
+  expect(target.searchParams.get("authuser")).toBe("dm.shahidmahmud@gmail.com");
+  expect(decodeURIComponent(target.hash)).toContain(
+    'subject:"Business inquiry"',
+  );
 });

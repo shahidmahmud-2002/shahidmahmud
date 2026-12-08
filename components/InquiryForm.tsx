@@ -66,7 +66,10 @@ export function InquiryForm() {
       return;
     }
     if (!backendUrl) {
-      if (values.get("companyFax")) return;
+      if (values.get("companyFax")) {
+        setStatus("Unable to submit this request.");
+        return;
+      }
       const data = checked.data;
       const lines = (Object.keys(labels) as (keyof typeof labels)[]).map(
         (key) => {
@@ -93,9 +96,10 @@ export function InquiryForm() {
           "Copy your inquiry below, then open your email app and paste it before sending.",
         );
       } else {
+        window.open(withBody, "_blank", "noopener,noreferrer");
         setDraft({ body, href: withBody });
         setStatus(
-          "Your draft is ready. Open your email app below, then press Send.",
+          "Press Send in your email app. If it didn’t open, use the email link below or copy the draft.",
         );
       }
       return;
@@ -284,7 +288,7 @@ export function InquiryForm() {
               ? "Sending…"
               : backendUrl
                 ? "Send Inquiry"
-                : "Prepare email draft",
+                : "Continue with email",
           )}
         </button>
       </div>

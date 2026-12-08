@@ -75,8 +75,6 @@ async function accept(request: Request, env: Env, ctx: ExecutionContext) {
       { error: "Check the required fields and try again.", fields: errors },
       422,
     );
-  if (!env.BREVO_API_KEY || !env.BREVO_SENDER_EMAIL || !env.OWNER_EMAIL)
-    return json({ error: "This form is currently unavailable." }, 503);
   const details = JSON.stringify(data);
   const save = await env.DB.prepare(
     "INSERT INTO inquiries(id,created_at,details) VALUES (?,unixepoch(),?) ON CONFLICT(id) DO NOTHING",

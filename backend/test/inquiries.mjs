@@ -14,35 +14,37 @@ test("saves once, retries email, and only shows entries to the signed-in owner",
   const jwk = { ...(await exportJWK(publicKey)), kid: "fixture", alg: "RS256" };
   let deliver = false;
   const messages = [];
+  const options = {
+    modules: true,
+    scriptPath: ".wrangler/test-bundle/index.js",
+    compatibilityDate: "2026-01-01",
+    d1Databases: ["DB"],
+    ratelimits: {
+      FORM_LIMIT: { namespace_id: "1001", simple: { limit: 50, period: 60 } },
+    },
+    bindings: {
+      OWNER_EMAIL: owner,
+      BREVO_API_KEY: "fixture",
+      BREVO_SENDER_EMAIL: "sender@example.com",
+      SITE_ORIGINS: site,
+      ACCESS_TEAM_DOMAIN: team,
+      ACCESS_AUD: aud,
+    },
+    outboundService: async (request) => {
+      if (request.url === team + "/cdn-cgi/access/certs")
+        return Response.json({ keys: [jwk] });
+      assert.equal(request.url, "https://api.brevo.com/v3/smtp/email");
+      const mail = await request.json();
+      messages.push(mail);
+      return Response.json({}, { status: deliver ? 201 : 503 });
+    },
+  };
+  const noMail = { ...options.bindings, BREVO_API_KEY: "" };
   const mf = new Miniflare(
-    convertV4MiniflareOptions({
-      modules: true,
-      scriptPath: ".wrangler/test-bundle/index.js",
-      compatibilityDate: "2026-01-01",
-      d1Databases: ["DB"],
-      ratelimits: {
-        FORM_LIMIT: { namespace_id: "1001", simple: { limit: 50, period: 60 } },
-      },
-      bindings: {
-        OWNER_EMAIL: owner,
-        BREVO_API_KEY: "fixture",
-        BREVO_SENDER_EMAIL: "sender@example.com",
-        SITE_ORIGINS: site,
-        ACCESS_TEAM_DOMAIN: team,
-        ACCESS_AUD: aud,
-      },
-      outboundService: async (request) => {
-        if (request.url === team + "/cdn-cgi/access/certs")
-          return Response.json({ keys: [jwk] });
-        assert.equal(request.url, "https://api.brevo.com/v3/smtp/email");
-        const mail = await request.json();
-        messages.push(mail);
-        return Response.json({}, { status: deliver ? 201 : 503 });
-      },
-    }),
+    convertV4MiniflareOptions({ ...options, bindings: noMail }),
   );
   try {
-    const db = await mf.getD1Database("DB");
+    let db = await mf.getD1Database("DB");
     for (const sql of (await readFile("migrations/0001_inquiries.sql", "utf8"))
       .split(";")
       .filter((s) => s.trim()))
@@ -90,6 +92,15 @@ test("saves once, retries email, and only shows entries to the signed-in owner",
     const first = await submit(inquiry);
     assert.equal(first.status, 201);
     assert.equal(first.headers.get("access-control-allow-origin"), site);
+    const entry = await db
+      .prepare("SELECT notified_at, attempts FROM inquiries WHERE id=?")
+      .bind(inquiry.requestId)
+      .first();
+    assert.deepEqual(entry, { notified_at: null, attempts: 0 });
+    assert.match(await (await admin(owner)).text(), /Sample Shop/);
+    assert.equal(messages.length, 0);
+    await mf.setOptions(convertV4MiniflareOptions(options));
+    db = await mf.getD1Database("DB");
     assert.equal((await submit(inquiry)).status, 200);
     assert.equal(
       (await submit({ ...inquiry, challenge: "Changed" })).status,

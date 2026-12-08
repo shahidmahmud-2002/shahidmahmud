@@ -49,7 +49,9 @@ export function validateInquiry(raw: Record<string, unknown>) {
   const data: Inquiry = {
     name: field("name"),
     business: field("business"),
-    phone: field("phone"),
+    phone: field("phone").replace(/[০-৯]/g, (digit) =>
+      String(digit.charCodeAt(0) - 0x09e6),
+    ),
     email: field("email"),
     website: field("website"),
     facebook: field("facebook"),
