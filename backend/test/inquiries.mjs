@@ -53,6 +53,8 @@ test("saves once, retries email, and only shows entries to the signed-in owner",
       requestId: crypto.randomUUID(),
       name: "Sample Visitor",
       business: "<Sample Shop>",
+      website: "none",
+      facebook: "আমার পেজ",
       email: "visitor@example.com",
       phone: "+8801700000000",
       industry: "Education",
@@ -120,6 +122,8 @@ test("saves once, retries email, and only shows entries to the signed-in owner",
     assert.match(inbox.headers.get("cache-control"), /no-store/);
     const html = await inbox.text();
     assert.match(html, /&lt;Sample Shop&gt;/);
+    assert.match(html, /আমার পেজ/);
+    assert.match(messages[0].textContent, /Website: none/);
     assert.match(html, /Email queued/);
     deliver = true;
     await db.prepare("UPDATE inquiries SET retry_at=0").run();

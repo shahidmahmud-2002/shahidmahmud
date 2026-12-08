@@ -193,13 +193,7 @@ export function InquiryForm() {
               <input
                 {...props}
                 type={
-                  key === "phone"
-                    ? "tel"
-                    : key === "email"
-                      ? "email"
-                      : key === "website" || key === "facebook"
-                        ? "url"
-                        : "text"
+                  key === "phone" ? "tel" : key === "email" ? "email" : "text"
                 }
                 maxLength={
                   {

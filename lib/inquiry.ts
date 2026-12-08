@@ -29,8 +29,8 @@ export const labels = {
   business: "Business Name",
   phone: "Phone number",
   email: "Email Address",
-  website: "Website URL",
-  facebook: "Facebook page URL",
+  website: "Website",
+  facebook: "Facebook page",
   industry: "Business industry",
   budget: "Monthly advertising budget",
   services: "Interested services",
@@ -84,14 +84,7 @@ export function validateInquiry(raw: Record<string, unknown>) {
   )
     errors.email = "Enter a valid email address.";
   for (const key of ["website", "facebook"] as const) {
-    if (!data[key]) continue;
-    try {
-      const u = new URL(data[key]);
-      if (!["https:", "http:"].includes(u.protocol) || data[key].length > 2048)
-        throw Error();
-    } catch {
-      errors[key] = "Enter a full HTTP or HTTPS website address.";
-    }
+    if (data[key].length > 2048) errors[key] = "Use 2,048 characters or fewer.";
   }
   if (!industries.includes(data.industry))
     errors.industry = "Select your industry.";

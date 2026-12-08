@@ -115,7 +115,8 @@ test("Validation and unavailable providers", async ({ request }) => {
   for (const [url, data, status] of [
     ["contact", valid, 503],
     ["contact", { ...valid, email: "bad" }, 422],
-    ["contact", { ...valid, website: "file:///tmp" }, 422],
+    ["contact", { ...valid, website: "none", facebook: "আমার পেজ" }, 503],
+    ["contact", { ...valid, facebook: "x".repeat(2049) }, 422],
     ["newsletter", { email: valid.email, consent: false }, 422],
     ["newsletter", { email: valid.email, consent: true }, 503],
     ["newsletter", { email: valid.email, companyFax: "spam" }, 422],
@@ -196,6 +197,8 @@ test("Static inquiry form validates and prepares a complete email", async ({
     business: "Demo & Co.",
     phone: "+৮৮০১৭০০০০০০০০",
     email: "visitor@example.com",
+    website: "none",
+    facebook: "আমার পেজ",
     challenge: "Help with C++ & ads",
   };
   for (const [key, value] of Object.entries(values)) {
@@ -211,6 +214,8 @@ test("Static inquiry form validates and prepares a complete email", async ({
   expect(draft.searchParams.get("body")).toContain(
     "Phone number: +8801700000000",
   );
+  expect(draft.searchParams.get("body")).toContain("Website: none");
+  expect(draft.searchParams.get("body")).toContain("Facebook page: আমার পেজ");
   expect(draft.pathname).toBe("dm.shahidmahmud@gmail.com");
   expect(draft.searchParams.get("body")).toContain("Help with C++ & ads");
   expect(draft.searchParams.get("body")).toContain(
