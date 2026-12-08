@@ -132,7 +132,13 @@ test("Language preference follows navigation and survives a reload", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "বাংলায় দেখুন" }).click();
+  const picker = page
+    .locator("header")
+    .getByRole("group", { name: "Language" });
+  await expect(
+    picker.getByRole("button", { name: "English", pressed: true }),
+  ).toBeVisible();
+  await picker.getByRole("button", { name: "বাংলা" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "bn");
   await expect(page.locator("#home h1")).toHaveText("শাহিদমাহমুদ.");
   await expect(
@@ -152,9 +158,22 @@ test("Language preference follows navigation and survives a reload", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "গোপনীয়তা নীতি",
   );
-  await page.getByRole("button", { name: "View in English" }).click();
+  await page.getByRole("button", { name: "English" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Privacy Policy",
   );
+});
+
+test("Direct Bengali link and footer language picker", async ({ page }) => {
+  await page.goto("/services?lang=bn#services-top");
+  await expect(page.locator("html")).toHaveAttribute("lang", "bn");
+  const picker = page.locator("footer .language-switch");
+  await expect(
+    picker.getByRole("button", { name: "বাংলা", pressed: true }),
+  ).toBeVisible();
+  await picker.getByRole("button", { name: "English" }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page).toHaveURL(/#services-top$/);
 });

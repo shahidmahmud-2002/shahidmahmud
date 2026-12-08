@@ -51,6 +51,14 @@ function translate(language: Language, text: string) {
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const language = useSyncExternalStore(listen, current, (): Language => "en");
   useEffect(() => {
+    const url = new URL(window.location.href);
+    const requested = url.searchParams.get("lang");
+    if (requested !== "bn" && requested !== "en") return;
+    select(requested);
+    url.searchParams.delete("lang");
+    window.history.replaceState(window.history.state, "", url);
+  }, []);
+  useEffect(() => {
     document.documentElement.lang = language;
     const titles = [
       site.title,
@@ -105,16 +113,28 @@ export function LocalNumber({
 }
 export function LanguageSwitch() {
   const { language } = useLanguage();
-  const target = language === "en" ? "bn" : "en";
   return (
-    <button
-      type="button"
+    <div
       className="language-switch"
-      lang={target}
-      aria-label={target === "bn" ? "বাংলায় দেখুন" : "View in English"}
-      onClick={() => select(target)}
+      role="group"
+      aria-label={language === "bn" ? "ভাষা" : "Language"}
     >
-      {target === "bn" ? "বাংলা" : "English"}
-    </button>
+      <button
+        type="button"
+        lang="en"
+        aria-pressed={language === "en"}
+        onClick={() => select("en")}
+      >
+        English
+      </button>
+      <button
+        type="button"
+        lang="bn"
+        aria-pressed={language === "bn"}
+        onClick={() => select("bn")}
+      >
+        বাংলা
+      </button>
+    </div>
   );
 }

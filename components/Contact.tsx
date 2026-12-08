@@ -1,4 +1,4 @@
-import { Text, LocalNumber } from "@/components/Language";
+import { Text, LocalNumber, LanguageSwitch } from "@/components/Language";
 import Link from "next/link";
 import { Mail, MessageCircle, MapPin, ArrowUp } from "lucide-react";
 import { nav, navHref, site } from "@/config/site";
@@ -121,6 +121,7 @@ export function Footer({ fromServices = false }: { fromServices?: boolean }) {
           </div>
         </div>
         <div className="footer-bottom">
+          <LanguageSwitch />
           <span>
             © <LocalNumber value={new Date().getUTCFullYear()} />{" "}
             <Text>Shahid Mahmud. All rights reserved.</Text>

@@ -1821,19 +1821,36 @@ footer .back-top {
   unicode-range: U+0951-0952, U+0964-0965, U+0980-09FF, U+200C-200D, U+25CC;
 }
 .language-switch {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 3px;
+  border: 1px solid #bcb2a7;
+  border-radius: 99px;
+  background: #fffaf3;
+  color: #302521;
+}
+.language-switch button {
+  min-height: 32px;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 99px;
   background: transparent;
   color: inherit;
-  border: 1px solid currentColor;
-  border-radius: 100px;
-  padding: 4px 10px;
-  min-height: 32px;
   font:
-    600 13px/1.4 "Noto Bengali",
+    650 13px/1.4 "Noto Bengali",
     var(--body);
 }
+.language-switch button[aria-pressed="true"] {
+  background: #9b2430;
+  color: #fff;
+}
+.language-switch button:focus-visible {
+  outline: 2px solid #1d65b8;
+  outline-offset: 0;
+}
 .bar .language-switch {
-  margin-inline-end: 5px;
-  color: var(--paper);
+  margin-inline-end: 6px;
 }
 .privacy-bar {
   display: flex;
@@ -1857,7 +1874,7 @@ html:lang(bn) .stats dd {
 }
 @media (max-width: 460px) {
   .bar .language-switch {
-    padding-inline: 6px;
+    padding: 2px;
     margin: 0;
   }
   .bar .wordmark {
@@ -1872,5 +1889,22 @@ html:lang(bn) .stats dd {
   }
   .bar .btn-small svg {
     display: none;
+  }
+}
+
+@media (max-width: 460px) {
+  .bar .language-switch button {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .bar .wordmark {
+    display: inline-block;
+    max-width: 66px;
+    white-space: normal;
+  }
+  .bar .btn-small {
+    white-space: normal;
   }
 }
