@@ -142,11 +142,11 @@ test("Language preference follows navigation and survives a reload", async ({
   await expect(page.locator("html")).toHaveAttribute("lang", "bn");
   await expect(page.locator("#home h1")).toHaveText("শাহিদমাহমুদ.");
   await expect(
-    page.getByLabel("কোন সেবাটি চান").locator("option").nth(1),
+    page.getByLabel("কোন সার্ভিসটা নিয়ে কথা বলতে চান?").locator("option").nth(1),
   ).toHaveAttribute("value", "Performance Marketing");
-  await page.getByRole("link", { name: "সব সেবা দেখুন" }).click();
+  await page.getByRole("link", { name: "সব সার্ভিস দেখুন" }).click();
   const inquiry = page.getByRole("link", {
-    name: "পারফরম্যান্স মার্কেটিং নিয়ে হোয়াটসঅ্যাপে কথা বলুন",
+    name: "পারফরম্যান্স মার্কেটিং নিয়ে WhatsApp-এ কথা বলুন",
   });
   await expect(inquiry).toBeVisible();
   expect(
@@ -154,9 +154,9 @@ test("Language preference follows navigation and survives a reload", async ({
   ).toContain("পারফরম্যান্স মার্কেটিং");
   await page.reload();
   await expect(inquiry).toBeVisible();
-  await page.getByRole("link", { name: "গোপনীয়তা নীতি" }).click();
+  await page.getByRole("link", { name: "প্রাইভেসি পলিসি" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "গোপনীয়তা নীতি",
+    "প্রাইভেসি পলিসি",
   );
   await page.getByRole("button", { name: "English" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");

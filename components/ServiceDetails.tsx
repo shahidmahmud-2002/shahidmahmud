@@ -12,7 +12,7 @@ export function ServiceDetails({
   const { language, t } = useLanguage();
   const message =
     language === "bn"
-      ? "শাহিদ, আমার ব্যবসার জন্য " + t(service.title) + " নিয়ে কথা বলতে চাই।"
+      ? "হ্যালো শাহিদ, আমার বিজনেসের জন্য " + t(service.title) + " নিয়ে কথা বলতে চাই।"
       : "Hi Shahid, I’d like to discuss " + service.title + " for my business.";
   return (
     <>
@@ -34,7 +34,7 @@ export function ServiceDetails({
         data-event="whatsapp_click"
         aria-label={
           language === "bn"
-            ? t(service.title) + " নিয়ে হোয়াটসঅ্যাপে কথা বলুন"
+            ? t(service.title) + " নিয়ে WhatsApp-এ কথা বলুন"
             : "Discuss " + service.title + " on WhatsApp"
         }
       >
