@@ -1,0 +1,37 @@
+1:"$Sreact.fragment"
+2:"static/chunks/457-f3ece584eeb7a650.js"
+3:"static/chunks/596-f32da05ca0d08a1b.js"
+4:"static/chunks/app/admin/page-4f45413bd19b79b7.js"
+5:"LanguageProvider"
+6:I[6596,["457","$2","596","$3","698","$4"],"$5"]
+7:I[8400,[],""]
+8:I[886,[],""]
+9:I[7811,["457","$2","596","$3","698","$4"],"Wordmark"]
+a:I[6596,["457","$2","596","$3","698","$4"],"LanguageSwitch"]
+b:I[6596,["457","$2","596","$3","698","$4"],"Text"]
+c:"static/chunks/41-96ca58ea96c2ec78.js"
+d:"static/chunks/app/page-78ea6bbd26b836ad.js"
+e:I[9841,["457","$2","596","$3","41","$c","974","$d"],""]
+f:"static/chunks/app/layout-82218365c03161af.js"
+10:I[547,["596","$3","177","$f"],"Analytics"]
+14:I[9885,[],"OutletBoundary"]
+15:"$Sreact.suspense"
+17:"ViewportBoundary"
+18:I[9885,[],"$17"]
+1a:"MetadataBoundary"
+1b:I[9885,[],"$1a"]
+1d:I[3196,[],"default",1]
+:HL["/shahidmahmud/_next/static/media/6c596dfcddeca1e9-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/shahidmahmud/_next/static/media/7cb8e1b9ab81be17-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/shahidmahmud/_next/static/media/e872e3f251959e82-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/shahidmahmud/_next/static/media/fedf4c9280b16369-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/shahidmahmud/_next/static/css/253d3322efaa3313.css","style"]
+12:X
+13:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"shell privacy","children":[["$","div",null,{"className":"privacy-bar","children":[["$","$L9",null,{"home":"/"}],["$","$La",null,{}]]}],["$","h1",null,{"children":["$","$Lb",null,{"children":"Inquiry inbox"}]}],["$","p",null,{"children":["$","$Lb",null,{"children":"Owner sign-in will be available once the inbox is connected."}]}]]}],null,["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]]}],"p":false,"v":null}}]]
+11:[["children",{"s":"admin","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$12"},"c":"$Q13"}]]
+0:{"P":null,"c":["","admin",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/shahidmahmud/_next/static/css/253d3322efaa3313.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"__variable_52ceb2 __variable_5dae4e __variable_61d8dd","children":["$","body",null,{"children":["$","$L6",null,{"children":[["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"shell privacy","children":[["$","div",null,{"className":"privacy-bar","children":[["$","$L9",null,{"home":"/"}],["$","$La",null,{}]]}],["$","p",null,{"className":"eyebrow","children":"404"}],["$","h1",null,{"children":["$","$Lb",null,{"children":"Page not found"}]}],["$","$Le",null,{"className":"work-link","href":"/","children":["$","$Lb",null,{"children":"Return to homepage"}]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],["$","$L10",null,{}]]}]}]}]]}],"p":false,"v":null},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":"$L19"}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":"$L1c"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$1d",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"-SmnWv1apCCpZQiT8rfwi"}
+12:C
+19:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1e:I[8984,[],"IconMark"]
+16:null
+1c:[["$","title","0",{"children":"Inquiry inbox | Shahid Mahmud"}],["$","meta","1",{"name":"description","content":"Shahid Mahmud is a Performance Marketer and Content Creator based in Dhaka, Bangladesh, helping businesses grow through strategic marketing, media buying, and data-driven decisions."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"canonical","href":"https://shahidmahmud-2002.github.io/shahidmahmud/"}],["$","meta","4",{"property":"og:title","content":"Shahid Mahmud | Performance Marketer & Content Creator"}],["$","meta","5",{"property":"og:description","content":"Shahid Mahmud is a Performance Marketer and Content Creator based in Dhaka, Bangladesh, helping businesses grow through strategic marketing, media buying, and data-driven decisions."}],["$","meta","6",{"property":"og:url","content":"https://shahidmahmud-2002.github.io/shahidmahmud/"}],["$","meta","7",{"property":"og:site_name","content":"Shahid Mahmud"}],["$","meta","8",{"property":"og:image","content":"https://shahidmahmud-2002.github.io/shahidmahmud/images/social-preview.png"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"Shahid Mahmud | Performance Marketer & Content Creator"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"Shahid Mahmud | Performance Marketer & Content Creator"}],["$","meta","15",{"name":"twitter:description","content":"Shahid Mahmud is a Performance Marketer and Content Creator based in Dhaka, Bangladesh, helping businesses grow through strategic marketing, media buying, and data-driven decisions."}],["$","meta","16",{"name":"twitter:image","content":"https://shahidmahmud-2002.github.io/shahidmahmud/images/social-preview.png"}],["$","link","17",{"rel":"icon","href":"/shahidmahmud/icon.svg?3b571d8f29a67a40","type":"image/svg+xml","sizes":"any"}],["$","$L1e","18",{}]]
