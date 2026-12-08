@@ -1,6 +1,7 @@
 import { Text, LanguageSwitch } from "@/components/Language";
 import { PageMotion } from "@/components/PageMotion";
 import Link from "next/link";
+import { backendUrl } from "@/config/inquiries";
 import { site } from "@/config/site";
 import { Wordmark, Label } from "@/components/UI";
 export const metadata = {
@@ -37,12 +38,13 @@ export default function Privacy() {
       </h2>
       <p>
         <Text>
-          When you submit an inquiry, your contact and business details,
-          selected services, budget, messages and consent are stored in a
-          private Cloudflare database. Shahid can review them in his inbox.
-          Brevo emails him the details so he can reply. Newsletter subscriptions
-          are separate and require your consent. You can unsubscribe through the
-          link in each newsletter.
+          {backendUrl
+            ? "When you submit an inquiry, your contact and business details, selected services, budget, messages and consent are stored in a private Cloudflare database. Shahid can review them in his inbox. Brevo emails him the details so he can reply."
+            : "This form prepares an email draft on your device. Your email provider handles delivery when you send it to Shahid."}
+        </Text>{" "}
+        <Text>
+          Newsletter subscriptions are separate and require your consent. You
+          can unsubscribe through the link in each newsletter.
         </Text>
       </p>
       <h2>

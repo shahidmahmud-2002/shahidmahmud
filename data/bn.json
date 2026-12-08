@@ -204,7 +204,6 @@
   "Unable to connect. Please try again.": "কানেকশন পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।",
   "Failed to fetch": "কানেকশন পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।",
   "Subscriptions are currently closed.": "নিউজলেটারে নতুন সাইনআপ আপাতত বন্ধ আছে।",
-  "Please use WhatsApp or email while the form is offline.": "ফর্মটা আপাতত বন্ধ আছে। WhatsApp-এ মেসেজ দিন বা ইমেইল করুন।",
   "Invalid request origin.": "এই সাইট থেকে ফর্মটি খুলে আবার পাঠান।",
   "JSON is required.": "রিকোয়েস্টটি JSON ফরম্যাটে পাঠাতে হবে।",
   "Invalid request body.": "পাঠানো তথ্যটা ঠিকভাবে পড়া যায়নি।",
@@ -281,6 +280,18 @@
   "Admin login": "অ্যাডমিন লগইন",
   "Sign in with Cloudflare Access": "Cloudflare Access দিয়ে লগইন করুন",
   "Owner sign-in will be available once the inbox is connected.": "ইনবক্স কানেক্ট হলে এখানে অ্যাডমিন লগইন চালু হবে।",
-  "When you submit an inquiry, your contact and business details, selected services, budget, messages and consent are stored in a private Cloudflare database. Shahid can review them in his inbox. Brevo emails him the details so he can reply. Newsletter subscriptions are separate and require your consent. You can unsubscribe through the link in each newsletter.": "ফর্ম পাঠালে আপনার যোগাযোগের তথ্য, বিজনেসের তথ্য, বেছে নেওয়া সার্ভিস, বাজেট, মেসেজ আর সম্মতি Cloudflare-এর প্রাইভেট ডেটাবেসে সেভ হয়। আমি ইনবক্সে সেগুলো দেখতে পারি। উত্তর দেওয়ার জন্য Brevo আমাকে তথ্যগুলো ইমেইল করে। নিউজলেটার আলাদা। সেটির জন্য আপনার সম্মতি লাগে, আর প্রতিটি ইমেইলের লিংক থেকে আনসাবস্ক্রাইব করতে পারবেন।",
-  "Inquiry inbox | Shahid Mahmud": "ইনকোয়ারি ইনবক্স | শাহিদ মাহমুদ"
+  "Inquiry inbox | Shahid Mahmud": "ইনকোয়ারি ইনবক্স | শাহিদ মাহমুদ",
+  "When you submit an inquiry, your contact and business details, selected services, budget, messages and consent are stored in a private Cloudflare database. Shahid can review them in his inbox. Brevo emails him the details so he can reply.": "ফর্ম পাঠালে আপনার যোগাযোগের তথ্য, বিজনেসের তথ্য, বেছে নেওয়া সার্ভিস, বাজেট, মেসেজ আর সম্মতি Cloudflare-এর প্রাইভেট ডেটাবেসে সেভ হয়। আমি ইনবক্সে সেগুলো দেখতে পারি। উত্তর দেওয়ার জন্য Brevo আমাকে তথ্যগুলো ইমেইল করে।",
+  "Newsletter subscriptions are separate and require your consent. You can unsubscribe through the link in each newsletter.": "নিউজলেটার আলাদা। সেটির জন্য আপনার সম্মতি লাগে, আর প্রতিটি ইমেইলের লিংক থেকে আনসাবস্ক্রাইব করতে পারবেন।",
+  "Fill out the form to prepare an email to Shahid. You’ll send it from your email app.": "ফর্মটা পূরণ করলে আমাকে পাঠানোর জন্য ইমেইলের ড্রাফট তৈরি হবে। আপনার মেইল অ্যাপ থেকে Send চাপলেই সেটা আমার কাছে আসবে।",
+  "Copy your inquiry below, then open your email app and paste it before sending.": "নিচের লেখাটা কপি করুন। তারপর আমার ইমেইল ঠিকানায় চাপ দিয়ে মেইলে লেখাটা পেস্ট করে পাঠিয়ে দিন।",
+  "Your draft is ready. Open your email app below, then press Send.": "ড্রাফট তৈরি। নিচের ইমেইল ঠিকানায় চাপ দিন, তারপর মেইল অ্যাপ থেকে Send করুন।",
+  "Copy inquiry": "লেখাটা কপি করুন",
+  "Inquiry copied. Paste it into an email to Shahid.": "কপি হয়েছে। এবার লেখাটা মেইলে পেস্ট করে আমার ঠিকানায় পাঠিয়ে দিন।",
+  "Use your device’s Copy command to copy the selected inquiry.": "লেখাটা সিলেক্ট করা আছে। আপনার ডিভাইসের Copy অপশনটা চাপুন।",
+  "Prepare email draft": "ইমেইলের ড্রাফট তৈরি করুন",
+  "Your email draft": "আপনার ইমেইলের ড্রাফট",
+  "Business inquiry": "বিজনেস নিয়ে কথা বলতে চাই",
+  "Yes": "হ্যাঁ",
+  "This form prepares an email draft on your device. Your email provider handles delivery when you send it to Shahid.": "ফর্মটা আপনার ডিভাইসে একটা ইমেইল ড্রাফট তৈরি করে। আপনি Send চাপলে আপনার মেইল সার্ভিস সেটা আমার কাছে পাঠায়।"
 }

@@ -45,7 +45,7 @@ The browser tests expect the default, unconfigured environment. Build first. Ins
 
 ## Form and newsletter setup
 
-The contact form uses a Cloudflare Worker, D1 and a Cloudflare Access owner inbox. The Worker stores an inquiry before sending the owner a Brevo notification. See [Cloudflare setup](backend/README.md) for provisioning and verification. Set the public Worker origin in `NEXT_PUBLIC_INQUIRY_BACKEND` when building the website. The portfolio’s `/admin` link opens the protected inbox.
+The contact form uses a Cloudflare Worker, D1 and a Cloudflare Access owner inbox. The Worker stores an inquiry before sending the owner a Brevo notification. See [Cloudflare setup](backend/README.md) for provisioning and verification. Set the public Worker origin in `NEXT_PUBLIC_INQUIRY_BACKEND` when building the website. The portfolio’s `/admin` link opens the protected inbox. Without a Worker origin, the form validates the same fields and prepares a draft addressed to the owner. The visitor sends it through their own email app. These emails do not create D1 submissions.
 
 The newsletter continues to use the Next.js newsletter endpoint. Configure its server-side `BREVO_API_KEY` and numeric `BREVO_LIST_ID` before building a Node deployment. Each newsletter should include an unsubscribe link. On a static-only deployment this separate endpoint needs a server to accept subscriptions.
 

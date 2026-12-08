@@ -57,8 +57,8 @@ test("Accessibility, SEO and publishing defaults", async ({
   );
   await expect(page.getByRole("button", { name: "Subscribe" })).toBeDisabled();
   await expect(
-    page.getByRole("button", { name: "Send Inquiry" }),
-  ).toBeDisabled();
+    page.getByRole("button", { name: "Prepare email draft" }),
+  ).toBeEnabled();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     "https://shahidmahmud.com",
@@ -181,4 +181,49 @@ test("Direct Bengali link and footer language picker", async ({ page }) => {
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page).toHaveURL(/#services-top$/);
+});
+
+test("Static inquiry form validates and prepares a complete email", async ({
+  page,
+}) => {
+  await page.goto("/#contact");
+  const form = page.locator(".inquiry-form");
+  const submit = form.getByRole("button", { name: "Prepare email draft" });
+  await submit.click();
+  await expect(form.locator('[name="name"]')).toBeFocused();
+  const values = {
+    name: "Test Visitor",
+    business: "Demo & Co.",
+    phone: "+8801700000000",
+    email: "visitor@example.com",
+    challenge: "Help with C++ & ads",
+  };
+  for (const [key, value] of Object.entries(values)) {
+    await form.locator('[name="' + key + '"]').fill(value);
+  }
+  await form.locator('[name="industry"]').selectOption("Education");
+  await form.locator('[name="budget"]').selectOption("Not decided yet");
+  await form.getByLabel("Meta Ads").check();
+  await form.locator('[name="consent"]').check();
+  await submit.click();
+  const link = form.locator('a[href^="mailto:"]');
+  const draft = new URL((await link.getAttribute("href"))!);
+  expect(draft.pathname).toBe("dm.shahidmahmud@gmail.com");
+  expect(draft.searchParams.get("body")).toContain("Help with C++ & ads");
+  expect(draft.searchParams.get("body")).toContain(
+    "Interested services: Meta Ads",
+  );
+  const message = "বিজনেসের জন্য নতুন কাস্টমার চাই। ".repeat(40);
+  await form.locator('[name="message"]').fill(message);
+  await expect(link).toHaveCount(0);
+  await submit.click();
+  expect(
+    new URL((await link.getAttribute("href"))!).searchParams.has("body"),
+  ).toBe(false);
+  await expect(form.getByLabel("Your email draft")).toHaveValue(
+    new RegExp(message.trim()),
+  );
+  await expect(
+    form.getByRole("button", { name: "Copy inquiry" }),
+  ).toBeVisible();
 });
