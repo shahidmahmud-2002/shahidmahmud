@@ -1,16 +1,18 @@
 import "server-only";
 import { isIP } from "node:net";
-import { services } from "@/data/profile";
+import { backendUrl } from "@/config/inquiries";
+import { validateInquiry } from "@/lib/inquiry";
 import { site } from "@/config/site";
 
 type Kind = "contact" | "newsletter";
 const emailPattern = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 const validEmail = (s: string) => s.length <= 254 && emailPattern.test(s);
 export function enabled(kind: Kind) {
-  if (!process.env.BREVO_API_KEY) return false;
-  return kind === "contact"
-    ? validEmail(process.env.BREVO_SENDER_EMAIL || "")
-    : /^[1-9]\d*$/.test(process.env.BREVO_LIST_ID || "");
+  if (kind === "contact") return !!backendUrl;
+  return (
+    !!process.env.BREVO_API_KEY &&
+    /^[1-9]\d*$/.test(process.env.BREVO_LIST_ID || "")
+  );
 }
 const hits = new Map<string, { count: number; end: number }>();
 function allowed(req: Request, kind: Kind) {
@@ -44,7 +46,7 @@ async function read(req: Request) {
     const { done, value } = await reader.read();
     if (done) break;
     n += value.length;
-    if (n > 16384) {
+    if (n > 49152) {
       await reader.cancel();
       throw Error();
     }
@@ -82,40 +84,11 @@ export async function submit(kind: Kind, req: Request) {
       updateEnabled: true,
     };
   } else {
-    const name = field("name"),
-      business = field("business"),
-      website = field("website"),
-      service = field("service"),
-      challenge = field("challenge");
-    if (
-      !name ||
-      name.length > 100 ||
-      !business ||
-      business.length > 180 ||
-      !challenge ||
-      challenge.length > 3000 ||
-      ![...services.map((s) => s.title), "Other"].includes(service)
-    )
+    const { errors } = validateInquiry(data);
+    if (Object.keys(errors).length)
       return fail("Check the required fields and try again.", 422);
-    if (website) {
-      try {
-        const u = new URL(website);
-        if (!["http:", "https:"].includes(u.protocol) || website.length > 2048)
-          throw Error();
-      } catch {
-        return fail("Enter a full HTTP or HTTPS website address.", 422);
-      }
-    }
-    path = "smtp/email";
-    payload = {
-      sender: { email: process.env.BREVO_SENDER_EMAIL },
-      to: [{ email: site.email }],
-      replyTo: { email },
-      subject: "Portfolio inquiry · " + service,
-      textContent: [name, email, business, website, service, challenge]
-        .filter(Boolean)
-        .join("\n\n"),
-    };
+    if (!backendUrl) return fail("This form is currently unavailable.", 503);
+    return Response.redirect(backendUrl + "/api/contact", 307);
   }
   if (!enabled(kind)) return fail("This form is currently unavailable.", 503);
   if (!allowed(req, kind))

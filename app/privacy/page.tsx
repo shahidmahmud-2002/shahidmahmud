@@ -37,10 +37,12 @@ export default function Privacy() {
       </h2>
       <p>
         <Text>
-          When enabled, the contact form sends your name, email, business name,
-          optional website, selected service and message through Brevo to
-          Shahid. Newsletter subscriptions send your email to Brevo with your
-          consent. You can unsubscribe through the link in each newsletter.
+          When you submit an inquiry, your contact and business details,
+          selected services, budget, messages and consent are stored in a
+          private Cloudflare database. Shahid can review them in his inbox.
+          Brevo emails him the details so he can reply. Newsletter subscriptions
+          are separate and require your consent. You can unsubscribe through the
+          link in each newsletter.
         </Text>
       </p>
       <h2>

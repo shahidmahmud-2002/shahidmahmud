@@ -4,6 +4,7 @@ import { Mail, MessageCircle, MapPin, ArrowUp } from "lucide-react";
 import { nav, navHref, site } from "@/config/site";
 import { enabled } from "@/lib/forms";
 import { Label, Meeting, Socials, Wordmark } from "./UI";
+import { InquiryForm } from "./InquiryForm";
 import { Form } from "./Forms";
 export function Newsletter() {
   return (
@@ -25,7 +26,7 @@ export function Newsletter() {
               </Text>
             </p>
           </div>
-          <Form kind="newsletter" enabled={enabled("newsletter")} />
+          <Form enabled={enabled("newsletter")} />
         </div>
       </section>
     )
@@ -74,7 +75,7 @@ export function Contact() {
         </address>
         <Socials />
       </div>
-      <Form kind="contact" enabled={enabled("contact")} />
+      <InquiryForm />
     </section>
   );
 }
@@ -122,6 +123,9 @@ export function Footer({ fromServices = false }: { fromServices?: boolean }) {
         </div>
         <div className="footer-bottom">
           <LanguageSwitch />
+          <Link href="/admin">
+            <Text>Admin login</Text>
+          </Link>
           <span>
             © <LocalNumber value={new Date().getUTCFullYear()} />{" "}
             <Text>Shahid Mahmud. All rights reserved.</Text>

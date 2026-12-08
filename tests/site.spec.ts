@@ -57,7 +57,7 @@ test("Accessibility, SEO and publishing defaults", async ({
   );
   await expect(page.getByRole("button", { name: "Subscribe" })).toBeDisabled();
   await expect(
-    page.getByRole("button", { name: "Send Message" }),
+    page.getByRole("button", { name: "Send Inquiry" }),
   ).toBeDisabled();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
@@ -105,7 +105,11 @@ test("Validation and unavailable providers", async ({ request }) => {
     name: "Test Person",
     business: "Test",
     email: "test@example.com",
-    service: "Marketing Consultancy",
+    phone: "+8801700000000",
+    industry: "Education",
+    budget: "Not decided yet",
+    services: ["Marketing Consultancy"],
+    consent: true,
     challenge: "Testing server validation.",
   };
   for (const [url, data, status] of [
@@ -142,9 +146,10 @@ test("Language preference follows navigation and survives a reload", async ({
   await expect(page.locator("html")).toHaveAttribute("lang", "bn");
   await expect(page.locator("#home h1")).toHaveText("শাহিদমাহমুদ.");
   await expect(
-    page.getByLabel("কোন সার্ভিসটা নিয়ে কথা বলতে চান?").locator("option").nth(1),
+    page.getByRole("checkbox", { name: "পারফরম্যান্স মার্কেটিং", exact: true }),
   ).toHaveAttribute("value", "Performance Marketing");
   await page.getByRole("link", { name: "সব সার্ভিস দেখুন" }).click();
+  await expect(page).toHaveURL(/\/services\/?$/);
   const inquiry = page.getByRole("link", {
     name: "পারফরম্যান্স মার্কেটিং নিয়ে WhatsApp-এ কথা বলুন",
   });

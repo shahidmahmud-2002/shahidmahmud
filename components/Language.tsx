@@ -64,6 +64,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       site.title,
       "Marketing Services | Shahid Mahmud",
       "Privacy Policy | Shahid Mahmud",
+      "Inquiry inbox | Shahid Mahmud",
       "Page not found | Shahid Mahmud",
     ];
     function syncTitle() {

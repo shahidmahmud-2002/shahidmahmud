@@ -45,13 +45,9 @@ The browser tests expect the default, unconfigured environment. Build first. Ins
 
 ## Form and newsletter setup
 
-Copy `.env.example` to `.env.local` for local use. On the host, enter values through its environment settings. Supply production values before building because enabled states are included in the static pages. Rebuild after changes. Keep the API key server-side.
+The contact form uses a Cloudflare Worker, D1 and a Cloudflare Access owner inbox. The Worker stores an inquiry before sending the owner a Brevo notification. See [Cloudflare setup](backend/README.md) for provisioning and verification. Set the public Worker origin in `NEXT_PUBLIC_INQUIRY_BACKEND` when building the website. The portfolio’s `/admin` link opens the protected inbox.
 
-- For contact, set `BREVO_API_KEY` and a Brevo-verified `BREVO_SENDER_EMAIL`. The server sends a plain-text transactional email to Shahid and sets the visitor as Reply-To. Test delivery and replies using a mailbox you control.
-- For subscriptions, set `BREVO_API_KEY` and `BREVO_LIST_ID` to the numeric consent-based mailing list. The server adds a consenting address through the contacts API. Configure the list and unsubscribe links in Brevo before activating. If double opt-in is required for the audience, enable a confirmed opt-in flow before accepting submissions.
-- Without the relevant settings, the form explains the unavailable state and disables its submit button. The contact section includes working email and WhatsApp links.
-- Each endpoint enforces validation, a honeypot, a body size limit and a ten-minute rate limit. The rate limiter is process-local. On Vercel it uses the platform-provided forwarded address, elsewhere it uses a shared bucket. For multi-instance deployments, configure shared edge limits for both POST routes with the hosting firewall or a shared store. Permit outbound HTTPS to api.brevo.com for live delivery.
-- Live success depends on Brevo accepting the request. The browser reports provider and validation failures. API responses and analytics omit visitor-entered data.
+The newsletter continues to use the Next.js newsletter endpoint. Configure its server-side `BREVO_API_KEY` and numeric `BREVO_LIST_ID` before building a Node deployment. Each newsletter should include an unsubscribe link. On a static-only deployment this separate endpoint needs a server to accept subscriptions.
 
 ## Measurement
 
